@@ -1,0 +1,861 @@
+{
+  "dataset": "vqa_rad",
+  "encoder": "clip",
+  "data": {
+    "n_questions": {
+      "train": 1351,
+      "validate": 448,
+      "test": 445
+    },
+    "n_images": {
+      "train": 188,
+      "validate": 63,
+      "test": 63
+    },
+    "answer_vocabulary": 350,
+    "n_test_answer_classes": 117,
+    "test_answers_outside_vocabulary": 122,
+    "test_yes_no_share": 0.5662921348314607,
+    "test_questions_seen_in_train": 0.17752808988764046,
+    "test_images_also_in_train": 0,
+    "test_images_near_copy_in_train": {
+      "correlation_above_0.95": 0,
+      "correlation_above_0.98": 0,
+      "correlation_above_0.99": 0
+    },
+    "repeated_rows": {
+      "train": 0,
+      "validate": 0,
+      "test": 0
+    },
+    "image_question_with_several_answers": {
+      "train": 0,
+      "validate": 0,
+      "test": 0
+    },
+    "best_possible_test_acc": {
+      "any_answer": 1.0,
+      "training_answers_only": 0.7258426966292135
+    },
+    "pair_test": {
+      "items_with_partner": 29,
+      "pairs": 29,
+      "distinct_questions": 11,
+      "images": 23,
+      "reference_answer_rule": {
+        "pair_accuracy": 1.0,
+        "accuracy_on_these_items": 1.0
+      },
+      "most_frequent_questions": [
+        {
+          "question": "where is the lesion located?",
+          "share_of_pairs": 0.517241358757019,
+          "share_of_items": 0.20689655172413793
+        },
+        {
+          "question": "is the heart enlarged?",
+          "share_of_pairs": 0.13793103396892548,
+          "share_of_items": 0.13793103448275862
+        }
+      ]
+    }
+  },
+  "settings": {
+    "train": {
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 128,
+      "max_epochs": 400,
+      "patience": 40
+    },
+    "grid": {
+      "hidden": [
+        512,
+        1024
+      ],
+      "depth": [
+        1,
+        2
+      ],
+      "dropout": [
+        0.2,
+        0.5
+      ]
+    },
+    "tune_seeds": [
+      100,
+      101,
+      102
+    ],
+    "networks": {
+      "image_only": {
+        "hidden": 1024,
+        "depth": 1,
+        "dropout": 0.5
+      },
+      "question_only": {
+        "hidden": 1024,
+        "depth": 2,
+        "dropout": 0.5
+      },
+      "multimodal": {
+        "hidden": 1024,
+        "depth": 1,
+        "dropout": 0.5
+      }
+    },
+    "contrastive_lambda": null,
+    "n_seeds": 10,
+    "n_boot": 10000,
+    "embedding_dim": 512,
+    "near_copy_threshold": 0.98,
+    "torch": "2.11.0+cu128",
+    "device": "NVIDIA GeForce RTX 5080"
+  },
+  "arms": {
+    "image_only": {
+      "val_acc": {
+        "mean": 0.3084821581840515,
+        "sd": 0.0017607313140018586
+      },
+      "best_epoch": {
+        "mean": 44.7,
+        "sd": 7.257945837341153
+      },
+      "test_acc": {
+        "mean": 0.29707865168539327,
+        "sd": 0.003142498421483596
+      },
+      "test_acc_ci95": [
+        0.23050739061884115,
+        0.3654291702556804
+      ],
+      "macro_f1": {
+        "mean": 0.006475173438338774,
+        "sd": 5.310389096106666e-05
+      },
+      "by_group": {
+        "answer: yes/no": {
+          "n": 252,
+          "acc": {
+            "mean": 0.5246031746031746,
+            "sd": 0.005549253164921445
+          }
+        },
+        "answer: other": {
+          "n": 193,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "training answers: always the same": {
+          "n": 47,
+          "acc": {
+            "mean": 0.3957446808510638,
+            "sd": 0.010987186797751524
+          }
+        },
+        "training answers: top answer 50 to 99%": {
+          "n": 19,
+          "acc": {
+            "mean": 0.42105263157894735,
+            "sd": 0.0
+          }
+        },
+        "training answers: top answer below 50%": {
+          "n": 13,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "prior: question not in training set": {
+          "n": 366,
+          "acc": {
+            "mean": 0.2885245901639344,
+            "sd": 0.004498757389882872
+          }
+        },
+        "prior: training answer for this question is correct": {
+          "n": 36,
+          "acc": {
+            "mean": 0.5277777777777778,
+            "sd": 0.0
+          }
+        },
+        "prior: training answer for this question is wrong": {
+          "n": 43,
+          "acc": {
+            "mean": 0.17674418604651163,
+            "sd": 0.012009250685914463
+          }
+        },
+        "image: no near copy of a training image": {
+          "n": 445,
+          "acc": {
+            "mean": 0.29707865168539327,
+            "sd": 0.003142498421483596
+          }
+        }
+      },
+      "pair_test": {
+        "pair_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "pair_accuracy_ci95": [
+          0.0,
+          0.0
+        ],
+        "same_answer_for_both_images": {
+          "mean": 0.6551723718643189,
+          "sd": 0.035613628290064696
+        },
+        "accuracy_on_these_items": {
+          "mean": 0.22758620083332062,
+          "sd": 0.0178068218399589
+        }
+      }
+    },
+    "question_only": {
+      "val_acc": {
+        "mean": 0.355357164144516,
+        "sd": 0.0059337498945612474
+      },
+      "best_epoch": {
+        "mean": 67.8,
+        "sd": 26.93118803337292
+      },
+      "test_acc": {
+        "mean": 0.36651685393258426,
+        "sd": 0.01191223216242568
+      },
+      "test_acc_ci95": [
+        0.31093698826419214,
+        0.41991152863035175
+      ],
+      "macro_f1": {
+        "mean": 0.03438464348462309,
+        "sd": 0.004116704695339235
+      },
+      "by_group": {
+        "answer: yes/no": {
+          "n": 252,
+          "acc": {
+            "mean": 0.5936507936507937,
+            "sd": 0.022070532925517673
+          }
+        },
+        "answer: other": {
+          "n": 193,
+          "acc": {
+            "mean": 0.06994818652849741,
+            "sd": 0.0036637657056297766
+          }
+        },
+        "training answers: always the same": {
+          "n": 47,
+          "acc": {
+            "mean": 0.5808510638297871,
+            "sd": 0.014360607610862795
+          }
+        },
+        "training answers: top answer 50 to 99%": {
+          "n": 19,
+          "acc": {
+            "mean": 0.5526315789473684,
+            "sd": 0.03721614637823937
+          }
+        },
+        "training answers: top answer below 50%": {
+          "n": 13,
+          "acc": {
+            "mean": 0.053846153846153856,
+            "sd": 0.037157376272280614
+          }
+        },
+        "prior: question not in training set": {
+          "n": 366,
+          "acc": {
+            "mean": 0.3404371584699454,
+            "sd": 0.014752973939028477
+          }
+        },
+        "prior: training answer for this question is correct": {
+          "n": 36,
+          "acc": {
+            "mean": 0.9388888888888888,
+            "sd": 0.05677670265465144
+          }
+        },
+        "prior: training answer for this question is wrong": {
+          "n": 43,
+          "acc": {
+            "mean": 0.10930232558139534,
+            "sd": 0.03475428181621689
+          }
+        },
+        "image: no near copy of a training image": {
+          "n": 445,
+          "acc": {
+            "mean": 0.36651685393258426,
+            "sd": 0.01191223216242568
+          }
+        }
+      },
+      "pair_test": {
+        "pair_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "pair_accuracy_ci95": [
+          0.0,
+          0.0
+        ],
+        "same_answer_for_both_images": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "accuracy_on_these_items": {
+          "mean": 0.2758620664477348,
+          "sd": 0.01625532648646482
+        }
+      }
+    },
+    "multimodal": {
+      "val_acc": {
+        "mean": 0.3566964417695999,
+        "sd": 0.003458023043385629
+      },
+      "best_epoch": {
+        "mean": 66.8,
+        "sd": 8.727988186161676
+      },
+      "test_acc": {
+        "mean": 0.37865168539325844,
+        "sd": 0.0030427110129722674
+      },
+      "test_acc_ci95": [
+        0.3189009216589861,
+        0.43619919490975195
+      ],
+      "macro_f1": {
+        "mean": 0.030882235939217212,
+        "sd": 0.0015850813619597169
+      },
+      "by_group": {
+        "answer: yes/no": {
+          "n": 252,
+          "acc": {
+            "mean": 0.6,
+            "sd": 0.005856069741052557
+          }
+        },
+        "answer: other": {
+          "n": 193,
+          "acc": {
+            "mean": 0.08963730569948186,
+            "sd": 0.004265661152065103
+          }
+        },
+        "training answers: always the same": {
+          "n": 47,
+          "acc": {
+            "mean": 0.5468085106382979,
+            "sd": 0.014360607610862849
+          }
+        },
+        "training answers: top answer 50 to 99%": {
+          "n": 19,
+          "acc": {
+            "mean": 0.5473684210526315,
+            "sd": 0.027178830499701198
+          }
+        },
+        "training answers: top answer below 50%": {
+          "n": 13,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "prior: question not in training set": {
+          "n": 366,
+          "acc": {
+            "mean": 0.36174863387978146,
+            "sd": 0.0036882434847571237
+          }
+        },
+        "prior: training answer for this question is correct": {
+          "n": 36,
+          "acc": {
+            "mean": 0.7305555555555556,
+            "sd": 0.013417941431656893
+          }
+        },
+        "prior: training answer for this question is wrong": {
+          "n": 43,
+          "acc": {
+            "mean": 0.22790697674418606,
+            "sd": 0.0183444334359678
+          }
+        },
+        "image: no near copy of a training image": {
+          "n": 445,
+          "acc": {
+            "mean": 0.37865168539325844,
+            "sd": 0.0030427110129722674
+          }
+        }
+      },
+      "pair_test": {
+        "pair_accuracy": {
+          "mean": 0.06896551698446274,
+          "sd": 0.0
+        },
+        "pair_accuracy_ci95": [
+          0.0,
+          0.3125000298023224
+        ],
+        "same_answer_for_both_images": {
+          "mean": 0.4606896609067917,
+          "sd": 0.04803441829079261
+        },
+        "accuracy_on_these_items": {
+          "mean": 0.258620685338974,
+          "sd": 0.024382991485815665
+        }
+      }
+    },
+    "majority_answer": {
+      "val_acc": null,
+      "best_epoch": null,
+      "test_acc": {
+        "mean": 0.3056179775280899,
+        "sd": 0.0
+      },
+      "test_acc_ci95": [
+        0.24373432304348966,
+        0.3707093821510298
+      ],
+      "macro_f1": {
+        "mean": 0.00400135339894376,
+        "sd": 0.0
+      },
+      "by_group": {
+        "answer: yes/no": {
+          "n": 252,
+          "acc": {
+            "mean": 0.5396825396825397,
+            "sd": 0.0
+          }
+        },
+        "answer: other": {
+          "n": 193,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "training answers: always the same": {
+          "n": 47,
+          "acc": {
+            "mean": 0.3829787234042553,
+            "sd": 0.0
+          }
+        },
+        "training answers: top answer 50 to 99%": {
+          "n": 19,
+          "acc": {
+            "mean": 0.42105263157894735,
+            "sd": 0.0
+          }
+        },
+        "training answers: top answer below 50%": {
+          "n": 13,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "prior: question not in training set": {
+          "n": 366,
+          "acc": {
+            "mean": 0.3005464480874317,
+            "sd": 0.0
+          }
+        },
+        "prior: training answer for this question is correct": {
+          "n": 36,
+          "acc": {
+            "mean": 0.5555555555555556,
+            "sd": 0.0
+          }
+        },
+        "prior: training answer for this question is wrong": {
+          "n": 43,
+          "acc": {
+            "mean": 0.13953488372093023,
+            "sd": 0.0
+          }
+        },
+        "image: no near copy of a training image": {
+          "n": 445,
+          "acc": {
+            "mean": 0.3056179775280899,
+            "sd": 0.0
+          }
+        }
+      },
+      "pair_test": {
+        "pair_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "pair_accuracy_ci95": [
+          0.0,
+          0.0
+        ],
+        "same_answer_for_both_images": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "accuracy_on_these_items": {
+          "mean": 0.24137930572032928,
+          "sd": 0.0
+        }
+      }
+    },
+    "question_prior_lookup": {
+      "val_acc": null,
+      "best_epoch": null,
+      "test_acc": {
+        "mean": 0.32808988764044944,
+        "sd": 0.0
+      },
+      "test_acc_ci95": [
+        0.2671386971020619,
+        0.38914627798021856
+      ],
+      "macro_f1": {
+        "mean": 0.01865954058936515,
+        "sd": 0.0
+      },
+      "by_group": {
+        "answer: yes/no": {
+          "n": 252,
+          "acc": {
+            "mean": 0.5634920634920635,
+            "sd": 0.0
+          }
+        },
+        "answer: other": {
+          "n": 193,
+          "acc": {
+            "mean": 0.02072538860103627,
+            "sd": 0.0
+          }
+        },
+        "training answers: always the same": {
+          "n": 47,
+          "acc": {
+            "mean": 0.574468085106383,
+            "sd": 0.0
+          }
+        },
+        "training answers: top answer 50 to 99%": {
+          "n": 19,
+          "acc": {
+            "mean": 0.47368421052631576,
+            "sd": 0.0
+          }
+        },
+        "training answers: top answer below 50%": {
+          "n": 13,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "prior: question not in training set": {
+          "n": 366,
+          "acc": {
+            "mean": 0.3005464480874317,
+            "sd": 0.0
+          }
+        },
+        "prior: training answer for this question is correct": {
+          "n": 36,
+          "acc": {
+            "mean": 1.0,
+            "sd": 0.0
+          }
+        },
+        "prior: training answer for this question is wrong": {
+          "n": 43,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "image: no near copy of a training image": {
+          "n": 445,
+          "acc": {
+            "mean": 0.32808988764044944,
+            "sd": 0.0
+          }
+        }
+      },
+      "pair_test": {
+        "pair_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "pair_accuracy_ci95": [
+          0.0,
+          0.0
+        ],
+        "same_answer_for_both_images": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "accuracy_on_these_items": {
+          "mean": 0.24137930572032928,
+          "sd": 0.0
+        }
+      }
+    },
+    "nearest_neighbour": {
+      "val_acc": null,
+      "best_epoch": null,
+      "test_acc": {
+        "mean": 0.3325842696629214,
+        "sd": 0.0
+      },
+      "test_acc_ci95": [
+        0.27716122243103597,
+        0.38738738738738737
+      ],
+      "macro_f1": {
+        "mean": 0.05706663542401611,
+        "sd": 0.0
+      },
+      "by_group": {
+        "answer: yes/no": {
+          "n": 252,
+          "acc": {
+            "mean": 0.5277777777777778,
+            "sd": 0.0
+          }
+        },
+        "answer: other": {
+          "n": 193,
+          "acc": {
+            "mean": 0.07772020725388601,
+            "sd": 0.0
+          }
+        },
+        "training answers: always the same": {
+          "n": 47,
+          "acc": {
+            "mean": 0.5957446808510638,
+            "sd": 0.0
+          }
+        },
+        "training answers: top answer 50 to 99%": {
+          "n": 19,
+          "acc": {
+            "mean": 0.5789473684210527,
+            "sd": 0.0
+          }
+        },
+        "training answers: top answer below 50%": {
+          "n": 13,
+          "acc": {
+            "mean": 0.07692307692307693,
+            "sd": 0.0
+          }
+        },
+        "prior: question not in training set": {
+          "n": 366,
+          "acc": {
+            "mean": 0.29508196721311475,
+            "sd": 0.0
+          }
+        },
+        "prior: training answer for this question is correct": {
+          "n": 36,
+          "acc": {
+            "mean": 0.8611111111111112,
+            "sd": 0.0
+          }
+        },
+        "prior: training answer for this question is wrong": {
+          "n": 43,
+          "acc": {
+            "mean": 0.20930232558139536,
+            "sd": 0.0
+          }
+        },
+        "image: no near copy of a training image": {
+          "n": 445,
+          "acc": {
+            "mean": 0.3325842696629214,
+            "sd": 0.0
+          }
+        }
+      },
+      "pair_test": {
+        "pair_accuracy": {
+          "mean": 0.13793103396892548,
+          "sd": 0.0
+        },
+        "pair_accuracy_ci95": [
+          0.0,
+          0.5
+        ],
+        "same_answer_for_both_images": {
+          "mean": 0.4275861978530884,
+          "sd": 0.0
+        },
+        "accuracy_on_these_items": {
+          "mean": 0.3448275923728943,
+          "sd": 0.0
+        }
+      }
+    }
+  },
+  "differences": {
+    "multimodal - question_only": {
+      "accuracy_diff": 0.012134831460674178,
+      "accuracy_diff_ci95": [
+        -0.020094562647754166,
+        0.04457067263991684
+      ]
+    },
+    "multimodal - image_only": {
+      "accuracy_diff": 0.08157303370786517,
+      "accuracy_diff_ci95": [
+        0.030294120057029455,
+        0.13160261751522806
+      ]
+    },
+    "multimodal - question_prior_lookup": {
+      "accuracy_diff": 0.050561797752809,
+      "accuracy_diff_ci95": [
+        -0.006606215663942132,
+        0.10786142987711995
+      ]
+    },
+    "question_only - question_prior_lookup": {
+      "accuracy_diff": 0.03842696629213482,
+      "accuracy_diff_ci95": [
+        -0.01358490270384939,
+        0.09147583149669407
+      ]
+    },
+    "multimodal - nearest_neighbour": {
+      "accuracy_diff": 0.04606741573033707,
+      "accuracy_diff_ci95": [
+        -0.00022744571002774588,
+        0.09159709172801232
+      ]
+    }
+  },
+  "training": {
+    "networks": {
+      "image_only": {
+        "hidden": 1024,
+        "depth": 1,
+        "dropout": 0.5
+      },
+      "question_only": {
+        "hidden": 1024,
+        "depth": 2,
+        "dropout": 0.5
+      },
+      "multimodal": {
+        "hidden": 1024,
+        "depth": 1,
+        "dropout": 0.5
+      }
+    },
+    "n_seeds": 10,
+    "train_settings": {
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 128,
+      "max_epochs": 400,
+      "patience": 40
+    },
+    "val_acc": {
+      "image_only": {
+        "mean": 0.3084821581840515,
+        "sd": 0.0017607313140018586
+      },
+      "question_only": {
+        "mean": 0.355357164144516,
+        "sd": 0.0059337498945612474
+      },
+      "multimodal": {
+        "mean": 0.3566964417695999,
+        "sd": 0.003458023043385629
+      }
+    },
+    "best_epoch": {
+      "image_only": {
+        "mean": 44.7,
+        "sd": 7.257945837341153
+      },
+      "question_only": {
+        "mean": 67.8,
+        "sd": 26.93118803337292
+      },
+      "multimodal": {
+        "mean": 66.8,
+        "sd": 8.727988186161676
+      }
+    },
+    "best_epochs": {
+      "image_only": [
+        50,
+        48,
+        55,
+        38,
+        45,
+        38,
+        56,
+        38,
+        37,
+        42
+      ],
+      "question_only": [
+        44,
+        88,
+        52,
+        110,
+        47,
+        57,
+        115,
+        61,
+        42,
+        62
+      ],
+      "multimodal": [
+        65,
+        63,
+        77,
+        60,
+        70,
+        63,
+        66,
+        58,
+        86,
+        60
+      ]
+    },
+    "tuning": [],
+    "seconds": 96
+  }
+}

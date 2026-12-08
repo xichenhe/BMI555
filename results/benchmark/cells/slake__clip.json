@@ -1,0 +1,1771 @@
+{
+  "dataset": "slake",
+  "encoder": "clip",
+  "data": {
+    "n_questions": {
+      "train": 4919,
+      "validate": 1053,
+      "test": 1061
+    },
+    "n_images": {
+      "train": 450,
+      "validate": 96,
+      "test": 96
+    },
+    "answer_vocabulary": 220,
+    "n_test_answer_classes": 131,
+    "test_answers_outside_vocabulary": 2,
+    "test_yes_no_share": 0.33459000942507067,
+    "test_questions_seen_in_train": 0.939679547596607,
+    "test_images_also_in_train": 0,
+    "test_images_near_copy_in_train": {
+      "correlation_above_0.95": 42,
+      "correlation_above_0.98": 19,
+      "correlation_above_0.99": 12
+    },
+    "repeated_rows": {
+      "train": 7,
+      "validate": 0,
+      "test": 0
+    },
+    "image_question_with_several_answers": {
+      "train": 0,
+      "validate": 0,
+      "test": 0
+    },
+    "best_possible_test_acc": {
+      "any_answer": 1.0,
+      "training_answers_only": 0.998114985862394
+    },
+    "pair_test": {
+      "items_with_partner": 714,
+      "pairs": 3695,
+      "distinct_questions": 99,
+      "images": 96,
+      "reference_answer_rule": {
+        "pair_accuracy": 1.0,
+        "accuracy_on_these_items": 1.0
+      },
+      "most_frequent_questions": [
+        {
+          "question": "which part of the body does this image belong to?",
+          "share_of_pairs": 0.21380244195461273,
+          "share_of_items": 0.06862745098039216
+        },
+        {
+          "question": "what modality is used to take this image?",
+          "share_of_pairs": 0.16211095452308655,
+          "share_of_items": 0.06022408963585434
+        }
+      ]
+    }
+  },
+  "settings": {
+    "train": {
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "batch_size": 128,
+      "max_epochs": 100,
+      "patience": 15
+    },
+    "grid": {
+      "hidden": [
+        512,
+        1024
+      ],
+      "depth": [
+        1,
+        2
+      ],
+      "dropout": [
+        0.2,
+        0.5
+      ]
+    },
+    "tune_seeds": [
+      100,
+      101,
+      102
+    ],
+    "networks": {
+      "image_only": {
+        "hidden": 512,
+        "depth": 1,
+        "dropout": 0.2
+      },
+      "question_only": {
+        "hidden": 1024,
+        "depth": 2,
+        "dropout": 0.2
+      },
+      "multimodal": {
+        "hidden": 1024,
+        "depth": 2,
+        "dropout": 0.5
+      }
+    },
+    "contrastive_lambda": 0.1,
+    "n_seeds": 10,
+    "n_boot": 10000,
+    "embedding_dim": 512,
+    "near_copy_threshold": 0.98,
+    "torch": "2.11.0+cu128",
+    "device": "NVIDIA GeForce RTX 5080"
+  },
+  "arms": {
+    "image_only": {
+      "val_acc": {
+        "mean": 0.20769230276346207,
+        "sd": 0.0023283534274472053
+      },
+      "best_epoch": {
+        "mean": 11.8,
+        "sd": 7.420691791650336
+      },
+      "test_acc": {
+        "mean": 0.1774740810556079,
+        "sd": 0.003499848555861419
+      },
+      "test_acc_ci95": [
+        0.16183934952870718,
+        0.19299616134237754
+      ],
+      "macro_f1": {
+        "mean": 0.0064157642464709955,
+        "sd": 0.0015867845646079539
+      },
+      "by_group": {
+        "answer: yes/no": {
+          "n": 355,
+          "acc": {
+            "mean": 0.4788732394366198,
+            "sd": 0.03217247267420058
+          }
+        },
+        "answer: other": {
+          "n": 706,
+          "acc": {
+            "mean": 0.02592067988668555,
+            "sd": 0.018383913508229353
+          }
+        },
+        "training answers: always the same": {
+          "n": 163,
+          "acc": {
+            "mean": 0.19938650306748465,
+            "sd": 0.022448362372290538
+          }
+        },
+        "training answers: top answer 50 to 99%": {
+          "n": 508,
+          "acc": {
+            "mean": 0.26889763779527553,
+            "sd": 0.011410532871015311
+          }
+        },
+        "training answers: top answer below 50%": {
+          "n": 326,
+          "acc": {
+            "mean": 0.044171779141104296,
+            "sd": 0.031389094240245226
+          }
+        },
+        "prior: question not in training set": {
+          "n": 64,
+          "acc": {
+            "mean": 0.075,
+            "sd": 0.016137430609197572
+          }
+        },
+        "prior: training answer for this question is correct": {
+          "n": 565,
+          "acc": {
+            "mean": 0.22442477876106195,
+            "sd": 0.011674858861086998
+          }
+        },
+        "prior: training answer for this question is wrong": {
+          "n": 432,
+          "acc": {
+            "mean": 0.13125,
+            "sd": 0.012586860986822742
+          }
+        },
+        "image: near copy of a training image": {
+          "n": 189,
+          "acc": {
+            "mean": 0.19047619047619047,
+            "sd": 0.008992979741786216
+          }
+        },
+        "image: no near copy of a training image": {
+          "n": 872,
+          "acc": {
+            "mean": 0.1746559633027523,
+            "sd": 0.0042239628735661365
+          }
+        },
+        "slake label: CLOSED": {
+          "n": 416,
+          "acc": {
+            "mean": 0.4098557692307693,
+            "sd": 0.02753077330546391
+          }
+        },
+        "slake label: OPEN": {
+          "n": 645,
+          "acc": {
+            "mean": 0.027596899224806203,
+            "sd": 0.02003942191739588
+          }
+        },
+        "content: Abnormality": {
+          "n": 150,
+          "acc": {
+            "mean": 0.2966666666666667,
+            "sd": 0.053448948759136417
+          }
+        },
+        "content: Color": {
+          "n": 34,
+          "acc": {
+            "mean": 0.011764705882352941,
+            "sd": 0.015188169985127125
+          }
+        },
+        "content: KG": {
+          "n": 148,
+          "acc": {
+            "mean": 0.15337837837837837,
+            "sd": 0.004560463227774003
+          }
+        },
+        "content: Modality": {
+          "n": 108,
+          "acc": {
+            "mean": 0.08425925925925926,
+            "sd": 0.014110036358842545
+          }
+        },
+        "content: Organ": {
+          "n": 253,
+          "acc": {
+            "mean": 0.3379446640316206,
+            "sd": 0.020002933400117228
+          }
+        },
+        "content: Plane": {
+          "n": 58,
+          "acc": {
+            "mean": 0.17413793103448277,
+            "sd": 0.015096466133981258
+          }
+        },
+        "content: Position": {
+          "n": 186,
+          "acc": {
+            "mean": 0.07903225806451611,
+            "sd": 0.03910343343218964
+          }
+        },
+        "content: Quantity": {
+          "n": 52,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "content: Shape": {
+          "n": 7,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "content: Size": {
+          "n": 65,
+          "acc": {
+            "mean": 0.02,
+            "sd": 0.03081193617599959
+          }
+        }
+      },
+      "pair_test": {
+        "pair_accuracy": {
+          "mean": 0.03945943750441074,
+          "sd": 0.011210277170239997
+        },
+        "pair_accuracy_ci95": [
+          0.019207259640097618,
+          0.06540019810199738
+        ],
+        "same_answer_for_both_images": {
+          "mean": 0.5875331789255143,
+          "sd": 0.13632322274616887
+        },
+        "accuracy_on_these_items": {
+          "mean": 0.16260504722595215,
+          "sd": 0.015879192666526435
+        }
+      }
+    },
+    "question_only": {
+      "val_acc": {
+        "mean": 0.590788209438324,
+        "sd": 0.0043044641685628365
+      },
+      "best_epoch": {
+        "mean": 37.8,
+        "sd": 8.766096305907462
+      },
+      "test_acc": {
+        "mean": 0.5526861451460885,
+        "sd": 0.0069288338056375486
+      },
+      "test_acc_ci95": [
+        0.525761660423673,
+        0.5781250724050047
+      ],
+      "macro_f1": {
+        "mean": 0.28823738458257264,
+        "sd": 0.013669386814398783
+      },
+      "by_group": {
+        "answer: yes/no": {
+          "n": 355,
+          "acc": {
+            "mean": 0.6811267605633802,
+            "sd": 0.010853095419192391
+          }
+        },
+        "answer: other": {
+          "n": 706,
+          "acc": {
+            "mean": 0.4881019830028329,
+            "sd": 0.007041114969710011
+          }
+        },
+        "training answers: always the same": {
+          "n": 163,
+          "acc": {
+            "mean": 0.8049079754601227,
+            "sd": 0.009934525808990674
+          }
+        },
+        "training answers: top answer 50 to 99%": {
+          "n": 508,
+          "acc": {
+            "mean": 0.6169291338582678,
+            "sd": 0.005809958955689926
+          }
+        },
+        "training answers: top answer below 50%": {
+          "n": 326,
+          "acc": {
+            "mean": 0.3619631901840491,
+            "sd": 0.014094119378415365
+          }
+        },
+        "prior: question not in training set": {
+          "n": 64,
+          "acc": {
+            "mean": 0.371875,
+            "sd": 0.021850184336878156
+          }
+        },
+        "prior: training answer for this question is correct": {
+          "n": 565,
+          "acc": {
+            "mean": 0.8994690265486727,
+            "sd": 0.030207411490359215
+          }
+        },
+        "prior: training answer for this question is wrong": {
+          "n": 432,
+          "acc": {
+            "mean": 0.12592592592592594,
+            "sd": 0.029748347555608616
+          }
+        },
+        "image: near copy of a training image": {
+          "n": 189,
+          "acc": {
+            "mean": 0.5111111111111112,
+            "sd": 0.023819319952217487
+          }
+        },
+        "image: no near copy of a training image": {
+          "n": 872,
+          "acc": {
+            "mean": 0.561697247706422,
+            "sd": 0.011915328315417893
+          }
+        },
+        "slake label: CLOSED": {
+          "n": 416,
+          "acc": {
+            "mean": 0.6629807692307692,
+            "sd": 0.011091318251921976
+          }
+        },
+        "slake label: OPEN": {
+          "n": 645,
+          "acc": {
+            "mean": 0.4815503875968992,
+            "sd": 0.006626282346180718
+          }
+        },
+        "content: Abnormality": {
+          "n": 150,
+          "acc": {
+            "mean": 0.568,
+            "sd": 0.006126243889817859
+          }
+        },
+        "content: Color": {
+          "n": 34,
+          "acc": {
+            "mean": 0.9264705882352942,
+            "sd": 0.02079725827019258
+          }
+        },
+        "content: KG": {
+          "n": 148,
+          "acc": {
+            "mean": 0.5527027027027027,
+            "sd": 0.026610910788724202
+          }
+        },
+        "content: Modality": {
+          "n": 108,
+          "acc": {
+            "mean": 0.4833333333333333,
+            "sd": 0.024614076589354186
+          }
+        },
+        "content: Organ": {
+          "n": 253,
+          "acc": {
+            "mean": 0.592490118577075,
+            "sd": 0.01185038567682153
+          }
+        },
+        "content: Plane": {
+          "n": 58,
+          "acc": {
+            "mean": 0.696551724137931,
+            "sd": 0.021808811449437093
+          }
+        },
+        "content: Position": {
+          "n": 186,
+          "acc": {
+            "mean": 0.4150537634408602,
+            "sd": 0.027155121039248473
+          }
+        },
+        "content: Quantity": {
+          "n": 52,
+          "acc": {
+            "mean": 0.5461538461538462,
+            "sd": 0.025959559911944322
+          }
+        },
+        "content: Shape": {
+          "n": 7,
+          "acc": {
+            "mean": 0.5571428571428572,
+            "sd": 0.17103128567683784
+          }
+        },
+        "content: Size": {
+          "n": 65,
+          "acc": {
+            "mean": 0.5523076923076923,
+            "sd": 0.008733018649193035
+          }
+        }
+      },
+      "pair_test": {
+        "pair_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "pair_accuracy_ci95": [
+          0.0,
+          0.0
+        ],
+        "same_answer_for_both_images": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "accuracy_on_these_items": {
+          "mean": 0.4869747906923294,
+          "sd": 0.009431131601223542
+        }
+      }
+    },
+    "multimodal": {
+      "val_acc": {
+        "mean": 0.7986704468727112,
+        "sd": 0.006640140857770138
+      },
+      "best_epoch": {
+        "mean": 57.2,
+        "sd": 15.583467022599446
+      },
+      "test_acc": {
+        "mean": 0.7754005655042413,
+        "sd": 0.006060287064727314
+      },
+      "test_acc_ci95": [
+        0.7531131041678688,
+        0.7965558656742866
+      ],
+      "macro_f1": {
+        "mean": 0.49512635596767873,
+        "sd": 0.011844560828937317
+      },
+      "by_group": {
+        "answer: yes/no": {
+          "n": 355,
+          "acc": {
+            "mean": 0.8259154929577465,
+            "sd": 0.01891034122091882
+          }
+        },
+        "answer: other": {
+          "n": 706,
+          "acc": {
+            "mean": 0.75,
+            "sd": 0.004685890755731635
+          }
+        },
+        "training answers: always the same": {
+          "n": 163,
+          "acc": {
+            "mean": 0.8165644171779141,
+            "sd": 0.01020447848660502
+          }
+        },
+        "training answers: top answer 50 to 99%": {
+          "n": 508,
+          "acc": {
+            "mean": 0.8122047244094489,
+            "sd": 0.011927105267718365
+          }
+        },
+        "training answers: top answer below 50%": {
+          "n": 326,
+          "acc": {
+            "mean": 0.7671779141104296,
+            "sd": 0.007979391826227672
+          }
+        },
+        "prior: question not in training set": {
+          "n": 64,
+          "acc": {
+            "mean": 0.4203125,
+            "sd": 0.021411254990723404
+          }
+        },
+        "prior: training answer for this question is correct": {
+          "n": 565,
+          "acc": {
+            "mean": 0.9357522123893804,
+            "sd": 0.008752665245146063
+          }
+        },
+        "prior: training answer for this question is wrong": {
+          "n": 432,
+          "acc": {
+            "mean": 0.618287037037037,
+            "sd": 0.007827132501799844
+          }
+        },
+        "image: near copy of a training image": {
+          "n": 189,
+          "acc": {
+            "mean": 0.7603174603174603,
+            "sd": 0.02531954733122835
+          }
+        },
+        "image: no near copy of a training image": {
+          "n": 872,
+          "acc": {
+            "mean": 0.7786697247706422,
+            "sd": 0.004045491301322
+          }
+        },
+        "slake label: CLOSED": {
+          "n": 416,
+          "acc": {
+            "mean": 0.7990384615384616,
+            "sd": 0.016073646048871595
+          }
+        },
+        "slake label: OPEN": {
+          "n": 645,
+          "acc": {
+            "mean": 0.7601550387596899,
+            "sd": 0.004959625060055846
+          }
+        },
+        "content: Abnormality": {
+          "n": 150,
+          "acc": {
+            "mean": 0.6313333333333333,
+            "sd": 0.019888578520235067
+          }
+        },
+        "content: Color": {
+          "n": 34,
+          "acc": {
+            "mean": 0.9382352941176471,
+            "sd": 0.009300816647554059
+          }
+        },
+        "content: KG": {
+          "n": 148,
+          "acc": {
+            "mean": 0.7391891891891892,
+            "sd": 0.012002623958985794
+          }
+        },
+        "content: Modality": {
+          "n": 108,
+          "acc": {
+            "mean": 0.9472222222222222,
+            "sd": 0.013837352945345598
+          }
+        },
+        "content: Organ": {
+          "n": 253,
+          "acc": {
+            "mean": 0.8320158102766799,
+            "sd": 0.0179927539970325
+          }
+        },
+        "content: Plane": {
+          "n": 58,
+          "acc": {
+            "mean": 0.993103448275862,
+            "sd": 0.008903409991281435
+          }
+        },
+        "content: Position": {
+          "n": 186,
+          "acc": {
+            "mean": 0.6516129032258065,
+            "sd": 0.01578689286419012
+          }
+        },
+        "content: Quantity": {
+          "n": 52,
+          "acc": {
+            "mean": 0.7442307692307693,
+            "sd": 0.030135023778315784
+          }
+        },
+        "content: Shape": {
+          "n": 7,
+          "acc": {
+            "mean": 0.7,
+            "sd": 0.04517539514526258
+          }
+        },
+        "content: Size": {
+          "n": 65,
+          "acc": {
+            "mean": 0.7923076923076924,
+            "sd": 0.01813094310734738
+          }
+        }
+      },
+      "pair_test": {
+        "pair_accuracy": {
+          "mean": 0.6146147847175598,
+          "sd": 0.018152215388773027
+        },
+        "pair_accuracy_ci95": [
+          0.5550071001052856,
+          0.6757004261016846
+        ],
+        "same_answer_for_both_images": {
+          "mean": 0.22873774021863938,
+          "sd": 0.02653611971870564
+        },
+        "accuracy_on_these_items": {
+          "mean": 0.7805322408676147,
+          "sd": 0.005283906311395043
+        }
+      }
+    },
+    "contrastive": {
+      "val_acc": {
+        "mean": 0.8060778558254242,
+        "sd": 0.006961349733510343
+      },
+      "best_epoch": {
+        "mean": 68.2,
+        "sd": 18.37752250259358
+      },
+      "test_acc": {
+        "mean": 0.7818096135721019,
+        "sd": 0.012584420516726208
+      },
+      "test_acc_ci95": [
+        0.7610829660357791,
+        0.8014211154732109
+      ],
+      "macro_f1": {
+        "mean": 0.49636830368579965,
+        "sd": 0.02102568794112681
+      },
+      "by_group": {
+        "answer: yes/no": {
+          "n": 355,
+          "acc": {
+            "mean": 0.8380281690140844,
+            "sd": 0.016914444633475866
+          }
+        },
+        "answer: other": {
+          "n": 706,
+          "acc": {
+            "mean": 0.7535410764872521,
+            "sd": 0.011252479025319152
+          }
+        },
+        "training answers: always the same": {
+          "n": 163,
+          "acc": {
+            "mean": 0.8202453987730062,
+            "sd": 0.012286968413742171
+          }
+        },
+        "training answers: top answer 50 to 99%": {
+          "n": 508,
+          "acc": {
+            "mean": 0.8187007874015748,
+            "sd": 0.01684320702665622
+          }
+        },
+        "training answers: top answer below 50%": {
+          "n": 326,
+          "acc": {
+            "mean": 0.7742331288343558,
+            "sd": 0.010743497371422255
+          }
+        },
+        "prior: question not in training set": {
+          "n": 64,
+          "acc": {
+            "mean": 0.4296875,
+            "sd": 0.034743916833662326
+          }
+        },
+        "prior: training answer for this question is correct": {
+          "n": 565,
+          "acc": {
+            "mean": 0.9391150442477876,
+            "sd": 0.009372921349019707
+          }
+        },
+        "prior: training answer for this question is wrong": {
+          "n": 432,
+          "acc": {
+            "mean": 0.6282407407407408,
+            "sd": 0.018331098920245818
+          }
+        },
+        "image: near copy of a training image": {
+          "n": 189,
+          "acc": {
+            "mean": 0.7814814814814814,
+            "sd": 0.03194626252915848
+          }
+        },
+        "image: no near copy of a training image": {
+          "n": 872,
+          "acc": {
+            "mean": 0.7818807339449542,
+            "sd": 0.009979919799437747
+          }
+        },
+        "slake label: CLOSED": {
+          "n": 416,
+          "acc": {
+            "mean": 0.8081730769230768,
+            "sd": 0.017838201422236362
+          }
+        },
+        "slake label: OPEN": {
+          "n": 645,
+          "acc": {
+            "mean": 0.7648062015503876,
+            "sd": 0.011157286421679262
+          }
+        },
+        "content: Abnormality": {
+          "n": 150,
+          "acc": {
+            "mean": 0.6293333333333333,
+            "sd": 0.01837873166945362
+          }
+        },
+        "content: Color": {
+          "n": 34,
+          "acc": {
+            "mean": 0.9294117647058824,
+            "sd": 0.015188169985127129
+          }
+        },
+        "content: KG": {
+          "n": 148,
+          "acc": {
+            "mean": 0.7513513513513513,
+            "sd": 0.021079926048283917
+          }
+        },
+        "content: Modality": {
+          "n": 108,
+          "acc": {
+            "mean": 0.9574074074074075,
+            "sd": 0.011712139482105088
+          }
+        },
+        "content: Organ": {
+          "n": 253,
+          "acc": {
+            "mean": 0.8509881422924901,
+            "sd": 0.018165580574676328
+          }
+        },
+        "content: Plane": {
+          "n": 58,
+          "acc": {
+            "mean": 0.9827586206896551,
+            "sd": 0.008127664151569501
+          }
+        },
+        "content: Position": {
+          "n": 186,
+          "acc": {
+            "mean": 0.6489247311827958,
+            "sd": 0.015837671036047083
+          }
+        },
+        "content: Quantity": {
+          "n": 52,
+          "acc": {
+            "mean": 0.7442307692307693,
+            "sd": 0.0444577971394864
+          }
+        },
+        "content: Shape": {
+          "n": 7,
+          "acc": {
+            "mean": 0.6714285714285715,
+            "sd": 0.096421222530079
+          }
+        },
+        "content: Size": {
+          "n": 65,
+          "acc": {
+            "mean": 0.8076923076923077,
+            "sd": 0.0232189362516344
+          }
+        }
+      },
+      "pair_test": {
+        "pair_accuracy": {
+          "mean": 0.6246655762195588,
+          "sd": 0.02692938186238955
+        },
+        "pair_accuracy_ci95": [
+          0.566237211227417,
+          0.6821253895759583
+        ],
+        "same_answer_for_both_images": {
+          "mean": 0.22002257853746415,
+          "sd": 0.030224208983836057
+        },
+        "accuracy_on_these_items": {
+          "mean": 0.7883753836154938,
+          "sd": 0.010997345812159472
+        }
+      }
+    },
+    "majority_answer": {
+      "val_acc": null,
+      "best_epoch": null,
+      "test_acc": {
+        "mean": 0.1649387370405278,
+        "sd": 0.0
+      },
+      "test_acc_ci95": [
+        0.14770642201834863,
+        0.18214615967058723
+      ],
+      "macro_f1": {
+        "mean": 0.0021616146643938833,
+        "sd": 0.0
+      },
+      "by_group": {
+        "answer: yes/no": {
+          "n": 355,
+          "acc": {
+            "mean": 0.49295774647887325,
+            "sd": 0.0
+          }
+        },
+        "answer: other": {
+          "n": 706,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "training answers: always the same": {
+          "n": 163,
+          "acc": {
+            "mean": 0.19631901840490798,
+            "sd": 0.0
+          }
+        },
+        "training answers: top answer 50 to 99%": {
+          "n": 508,
+          "acc": {
+            "mean": 0.265748031496063,
+            "sd": 0.0
+          }
+        },
+        "training answers: top answer below 50%": {
+          "n": 326,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "prior: question not in training set": {
+          "n": 64,
+          "acc": {
+            "mean": 0.125,
+            "sd": 0.0
+          }
+        },
+        "prior: training answer for this question is correct": {
+          "n": 565,
+          "acc": {
+            "mean": 0.18938053097345134,
+            "sd": 0.0
+          }
+        },
+        "prior: training answer for this question is wrong": {
+          "n": 432,
+          "acc": {
+            "mean": 0.1388888888888889,
+            "sd": 0.0
+          }
+        },
+        "image: near copy of a training image": {
+          "n": 189,
+          "acc": {
+            "mean": 0.17989417989417988,
+            "sd": 0.0
+          }
+        },
+        "image: no near copy of a training image": {
+          "n": 872,
+          "acc": {
+            "mean": 0.16169724770642202,
+            "sd": 0.0
+          }
+        },
+        "slake label: CLOSED": {
+          "n": 416,
+          "acc": {
+            "mean": 0.4206730769230769,
+            "sd": 0.0
+          }
+        },
+        "slake label: OPEN": {
+          "n": 645,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "content: Abnormality": {
+          "n": 150,
+          "acc": {
+            "mean": 0.36,
+            "sd": 0.0
+          }
+        },
+        "content: Color": {
+          "n": 34,
+          "acc": {
+            "mean": 0.029411764705882353,
+            "sd": 0.0
+          }
+        },
+        "content: KG": {
+          "n": 148,
+          "acc": {
+            "mean": 0.11486486486486487,
+            "sd": 0.0
+          }
+        },
+        "content: Modality": {
+          "n": 108,
+          "acc": {
+            "mean": 0.1111111111111111,
+            "sd": 0.0
+          }
+        },
+        "content: Organ": {
+          "n": 253,
+          "acc": {
+            "mean": 0.30039525691699603,
+            "sd": 0.0
+          }
+        },
+        "content: Plane": {
+          "n": 58,
+          "acc": {
+            "mean": 0.13793103448275862,
+            "sd": 0.0
+          }
+        },
+        "content: Position": {
+          "n": 186,
+          "acc": {
+            "mean": 0.03763440860215054,
+            "sd": 0.0
+          }
+        },
+        "content: Quantity": {
+          "n": 52,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "content: Shape": {
+          "n": 7,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "content: Size": {
+          "n": 65,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        }
+      },
+      "pair_test": {
+        "pair_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "pair_accuracy_ci95": [
+          0.0,
+          0.0
+        ],
+        "same_answer_for_both_images": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "accuracy_on_these_items": {
+          "mean": 0.14005602896213531,
+          "sd": 0.0
+        }
+      }
+    },
+    "question_prior_lookup": {
+      "val_acc": null,
+      "best_epoch": null,
+      "test_acc": {
+        "mean": 0.5400565504241281,
+        "sd": 0.0
+      },
+      "test_acc_ci95": [
+        0.5122405023443842,
+        0.567491808548411
+      ],
+      "macro_f1": {
+        "mean": 0.2709400656219119,
+        "sd": 0.0
+      },
+      "by_group": {
+        "answer: yes/no": {
+          "n": 355,
+          "acc": {
+            "mean": 0.7070422535211267,
+            "sd": 0.0
+          }
+        },
+        "answer: other": {
+          "n": 706,
+          "acc": {
+            "mean": 0.45609065155807366,
+            "sd": 0.0
+          }
+        },
+        "training answers: always the same": {
+          "n": 163,
+          "acc": {
+            "mean": 0.8159509202453987,
+            "sd": 0.0
+          }
+        },
+        "training answers: top answer 50 to 99%": {
+          "n": 508,
+          "acc": {
+            "mean": 0.6200787401574803,
+            "sd": 0.0
+          }
+        },
+        "training answers: top answer below 50%": {
+          "n": 326,
+          "acc": {
+            "mean": 0.3588957055214724,
+            "sd": 0.0
+          }
+        },
+        "prior: question not in training set": {
+          "n": 64,
+          "acc": {
+            "mean": 0.125,
+            "sd": 0.0
+          }
+        },
+        "prior: training answer for this question is correct": {
+          "n": 565,
+          "acc": {
+            "mean": 1.0,
+            "sd": 0.0
+          }
+        },
+        "prior: training answer for this question is wrong": {
+          "n": 432,
+          "acc": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "image: near copy of a training image": {
+          "n": 189,
+          "acc": {
+            "mean": 0.48677248677248675,
+            "sd": 0.0
+          }
+        },
+        "image: no near copy of a training image": {
+          "n": 872,
+          "acc": {
+            "mean": 0.551605504587156,
+            "sd": 0.0
+          }
+        },
+        "slake label: CLOSED": {
+          "n": 416,
+          "acc": {
+            "mean": 0.6610576923076923,
+            "sd": 0.0
+          }
+        },
+        "slake label: OPEN": {
+          "n": 645,
+          "acc": {
+            "mean": 0.462015503875969,
+            "sd": 0.0
+          }
+        },
+        "content: Abnormality": {
+          "n": 150,
+          "acc": {
+            "mean": 0.5733333333333334,
+            "sd": 0.0
+          }
+        },
+        "content: Color": {
+          "n": 34,
+          "acc": {
+            "mean": 0.7647058823529411,
+            "sd": 0.0
+          }
+        },
+        "content: KG": {
+          "n": 148,
+          "acc": {
+            "mean": 0.5337837837837838,
+            "sd": 0.0
+          }
+        },
+        "content: Modality": {
+          "n": 108,
+          "acc": {
+            "mean": 0.5,
+            "sd": 0.0
+          }
+        },
+        "content: Organ": {
+          "n": 253,
+          "acc": {
+            "mean": 0.5810276679841897,
+            "sd": 0.0
+          }
+        },
+        "content: Plane": {
+          "n": 58,
+          "acc": {
+            "mean": 0.7068965517241379,
+            "sd": 0.0
+          }
+        },
+        "content: Position": {
+          "n": 186,
+          "acc": {
+            "mean": 0.40860215053763443,
+            "sd": 0.0
+          }
+        },
+        "content: Quantity": {
+          "n": 52,
+          "acc": {
+            "mean": 0.5769230769230769,
+            "sd": 0.0
+          }
+        },
+        "content: Shape": {
+          "n": 7,
+          "acc": {
+            "mean": 0.7142857142857143,
+            "sd": 0.0
+          }
+        },
+        "content: Size": {
+          "n": 65,
+          "acc": {
+            "mean": 0.4461538461538462,
+            "sd": 0.0
+          }
+        }
+      },
+      "pair_test": {
+        "pair_accuracy": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "pair_accuracy_ci95": [
+          0.0,
+          0.0
+        ],
+        "same_answer_for_both_images": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "accuracy_on_these_items": {
+          "mean": 0.4859943985939026,
+          "sd": 0.0
+        }
+      }
+    },
+    "nearest_neighbour": {
+      "val_acc": null,
+      "best_epoch": null,
+      "test_acc": {
+        "mean": 0.7681432610744581,
+        "sd": 0.0
+      },
+      "test_acc_ci95": [
+        0.7425923710792132,
+        0.7927176887947155
+      ],
+      "macro_f1": {
+        "mean": 0.5119510763304409,
+        "sd": 0.0
+      },
+      "by_group": {
+        "answer: yes/no": {
+          "n": 355,
+          "acc": {
+            "mean": 0.8338028169014085,
+            "sd": 0.0
+          }
+        },
+        "answer: other": {
+          "n": 706,
+          "acc": {
+            "mean": 0.7351274787535411,
+            "sd": 0.0
+          }
+        },
+        "training answers: always the same": {
+          "n": 163,
+          "acc": {
+            "mean": 0.7975460122699386,
+            "sd": 0.0
+          }
+        },
+        "training answers: top answer 50 to 99%": {
+          "n": 508,
+          "acc": {
+            "mean": 0.8011811023622047,
+            "sd": 0.0
+          }
+        },
+        "training answers: top answer below 50%": {
+          "n": 326,
+          "acc": {
+            "mean": 0.7730061349693251,
+            "sd": 0.0
+          }
+        },
+        "prior: question not in training set": {
+          "n": 64,
+          "acc": {
+            "mean": 0.40625,
+            "sd": 0.0
+          }
+        },
+        "prior: training answer for this question is correct": {
+          "n": 565,
+          "acc": {
+            "mean": 0.9079646017699115,
+            "sd": 0.0
+          }
+        },
+        "prior: training answer for this question is wrong": {
+          "n": 432,
+          "acc": {
+            "mean": 0.6388888888888888,
+            "sd": 0.0
+          }
+        },
+        "image: near copy of a training image": {
+          "n": 189,
+          "acc": {
+            "mean": 0.7936507936507936,
+            "sd": 0.0
+          }
+        },
+        "image: no near copy of a training image": {
+          "n": 872,
+          "acc": {
+            "mean": 0.7626146788990825,
+            "sd": 0.0
+          }
+        },
+        "slake label: CLOSED": {
+          "n": 416,
+          "acc": {
+            "mean": 0.8076923076923077,
+            "sd": 0.0
+          }
+        },
+        "slake label: OPEN": {
+          "n": 645,
+          "acc": {
+            "mean": 0.7426356589147287,
+            "sd": 0.0
+          }
+        },
+        "content: Abnormality": {
+          "n": 150,
+          "acc": {
+            "mean": 0.6333333333333333,
+            "sd": 0.0
+          }
+        },
+        "content: Color": {
+          "n": 34,
+          "acc": {
+            "mean": 0.9117647058823529,
+            "sd": 0.0
+          }
+        },
+        "content: KG": {
+          "n": 148,
+          "acc": {
+            "mean": 0.7094594594594594,
+            "sd": 0.0
+          }
+        },
+        "content: Modality": {
+          "n": 108,
+          "acc": {
+            "mean": 0.9444444444444444,
+            "sd": 0.0
+          }
+        },
+        "content: Organ": {
+          "n": 253,
+          "acc": {
+            "mean": 0.849802371541502,
+            "sd": 0.0
+          }
+        },
+        "content: Plane": {
+          "n": 58,
+          "acc": {
+            "mean": 1.0,
+            "sd": 0.0
+          }
+        },
+        "content: Position": {
+          "n": 186,
+          "acc": {
+            "mean": 0.6344086021505376,
+            "sd": 0.0
+          }
+        },
+        "content: Quantity": {
+          "n": 52,
+          "acc": {
+            "mean": 0.6730769230769231,
+            "sd": 0.0
+          }
+        },
+        "content: Shape": {
+          "n": 7,
+          "acc": {
+            "mean": 0.7142857142857143,
+            "sd": 0.0
+          }
+        },
+        "content: Size": {
+          "n": 65,
+          "acc": {
+            "mean": 0.7846153846153846,
+            "sd": 0.0
+          }
+        }
+      },
+      "pair_test": {
+        "pair_accuracy": {
+          "mean": 0.6190271973609924,
+          "sd": 0.0
+        },
+        "pair_accuracy_ci95": [
+          0.5596843361854553,
+          0.6793779134750366
+        ],
+        "same_answer_for_both_images": {
+          "mean": 0.1952693611383438,
+          "sd": 0.0
+        },
+        "accuracy_on_these_items": {
+          "mean": 0.7829132080078125,
+          "sd": 0.0
+        }
+      }
+    }
+  },
+  "differences": {
+    "multimodal - question_only": {
+      "accuracy_diff": 0.2227144203581527,
+      "accuracy_diff_ci95": [
+        0.1960609677674915,
+        0.24925255513097921
+      ]
+    },
+    "multimodal - image_only": {
+      "accuracy_diff": 0.5979264844486334,
+      "accuracy_diff_ci95": [
+        0.5705771574804048,
+        0.623942373853211
+      ]
+    },
+    "multimodal - question_prior_lookup": {
+      "accuracy_diff": 0.23534401508011316,
+      "accuracy_diff_ci95": [
+        0.20767773587809765,
+        0.2626363007656367
+      ]
+    },
+    "question_only - question_prior_lookup": {
+      "accuracy_diff": 0.012629594721960458,
+      "accuracy_diff_ci95": [
+        -0.005220606015825485,
+        0.029767462587572114
+      ]
+    },
+    "multimodal - nearest_neighbour": {
+      "accuracy_diff": 0.007257304429783229,
+      "accuracy_diff_ci95": [
+        -0.016300749585984507,
+        0.03037099786987281
+      ]
+    },
+    "contrastive - multimodal": {
+      "accuracy_diff": 0.006409048067860468,
+      "accuracy_diff_ci95": [
+        -0.005128267182962334,
+        0.018337586656566845
+      ],
+      "pair_accuracy_diff": 0.010050791501998946,
+      "pair_accuracy_diff_ci95": [
+        -0.021805861964821815,
+        0.04174217954277992
+      ]
+    }
+  },
+  "training": {
+    "networks": {
+      "image_only": {
+        "hidden": 512,
+        "depth": 1,
+        "dropout": 0.2
+      },
+      "question_only": {
+        "hidden": 1024,
+        "depth": 2,
+        "dropout": 0.2
+      },
+      "multimodal": {
+        "hidden": 1024,
+        "depth": 2,
+        "dropout": 0.5
+      }
+    },
+    "n_seeds": 10,
+    "val_acc": {
+      "image_only": {
+        "mean": 0.20769230276346207,
+        "sd": 0.0023283534274472053
+      },
+      "question_only": {
+        "mean": 0.590788209438324,
+        "sd": 0.0043044641685628365
+      },
+      "multimodal": {
+        "mean": 0.7986704468727112,
+        "sd": 0.006640140857770138
+      },
+      "contrastive": {
+        "mean": 0.8060778558254242,
+        "sd": 0.006961349733510343
+      }
+    },
+    "best_epoch": {
+      "image_only": {
+        "mean": 11.8,
+        "sd": 7.420691791650336
+      },
+      "question_only": {
+        "mean": 37.8,
+        "sd": 8.766096305907462
+      },
+      "multimodal": {
+        "mean": 57.2,
+        "sd": 15.583467022599446
+      },
+      "contrastive": {
+        "mean": 68.2,
+        "sd": 18.37752250259358
+      }
+    },
+    "tuning": [
+      {
+        "arm": "image_only",
+        "hidden": 512,
+        "depth": 1,
+        "dropout": 0.2,
+        "mean_val_acc": 0.2105096528927485,
+        "sd_val_acc": 0.004282287902998332
+      },
+      {
+        "arm": "image_only",
+        "hidden": 512,
+        "depth": 1,
+        "dropout": 0.5,
+        "mean_val_acc": 0.20829375584920248,
+        "sd_val_acc": 0.003953780411849362
+      },
+      {
+        "arm": "image_only",
+        "hidden": 512,
+        "depth": 2,
+        "dropout": 0.2,
+        "mean_val_acc": 0.20861031611760458,
+        "sd_val_acc": 0.0005482898653406507
+      },
+      {
+        "arm": "image_only",
+        "hidden": 512,
+        "depth": 2,
+        "dropout": 0.5,
+        "mean_val_acc": 0.2082937608162562,
+        "sd_val_acc": 0.0019768872233029617
+      },
+      {
+        "arm": "image_only",
+        "hidden": 1024,
+        "depth": 1,
+        "dropout": 0.2,
+        "mean_val_acc": 0.2073440949122111,
+        "sd_val_acc": 0.0005482898653406507
+      },
+      {
+        "arm": "image_only",
+        "hidden": 1024,
+        "depth": 1,
+        "dropout": 0.5,
+        "mean_val_acc": 0.20766065021355948,
+        "sd_val_acc": 0.0014506386300684542
+      },
+      {
+        "arm": "image_only",
+        "hidden": 1024,
+        "depth": 2,
+        "dropout": 0.2,
+        "mean_val_acc": 0.2082937608162562,
+        "sd_val_acc": 0.0019768872233029617
+      },
+      {
+        "arm": "image_only",
+        "hidden": 1024,
+        "depth": 2,
+        "dropout": 0.5,
+        "mean_val_acc": 0.2101930926243464,
+        "sd_val_acc": 0.0005482898653406507
+      },
+      {
+        "arm": "question_only",
+        "hidden": 512,
+        "depth": 1,
+        "dropout": 0.2,
+        "mean_val_acc": 0.5865779916445414,
+        "sd_val_acc": 0.008975908754862025
+      },
+      {
+        "arm": "question_only",
+        "hidden": 512,
+        "depth": 1,
+        "dropout": 0.5,
+        "mean_val_acc": 0.5868945717811584,
+        "sd_val_acc": 0.0075377563284558914
+      },
+      {
+        "arm": "question_only",
+        "hidden": 512,
+        "depth": 2,
+        "dropout": 0.2,
+        "mean_val_acc": 0.5837290088335673,
+        "sd_val_acc": 0.0030527286854436573
+      },
+      {
+        "arm": "question_only",
+        "hidden": 512,
+        "depth": 2,
+        "dropout": 0.5,
+        "mean_val_acc": 0.5773979028066,
+        "sd_val_acc": 0.00777334861956632
+      },
+      {
+        "arm": "question_only",
+        "hidden": 1024,
+        "depth": 1,
+        "dropout": 0.2,
+        "mean_val_acc": 0.5862614711125692,
+        "sd_val_acc": 0.00829713749305537
+      },
+      {
+        "arm": "question_only",
+        "hidden": 1024,
+        "depth": 1,
+        "dropout": 0.5,
+        "mean_val_acc": 0.5872111320495605,
+        "sd_val_acc": 0.01330665353191413
+      },
+      {
+        "arm": "question_only",
+        "hidden": 1024,
+        "depth": 2,
+        "dropout": 0.2,
+        "mean_val_acc": 0.5922760168711344,
+        "sd_val_acc": 0.00274145792989268
+      },
+      {
+        "arm": "question_only",
+        "hidden": 1024,
+        "depth": 2,
+        "dropout": 0.5,
+        "mean_val_acc": 0.5837290088335673,
+        "sd_val_acc": 0.0019768848372248102
+      },
+      {
+        "arm": "multimodal",
+        "hidden": 512,
+        "depth": 1,
+        "dropout": 0.2,
+        "mean_val_acc": 0.7736625274022421,
+        "sd_val_acc": 0.012646401239816708
+      },
+      {
+        "arm": "multimodal",
+        "hidden": 512,
+        "depth": 1,
+        "dropout": 0.5,
+        "mean_val_acc": 0.7806267738342285,
+        "sd_val_acc": 0.007417141174578132
+      },
+      {
+        "arm": "multimodal",
+        "hidden": 512,
+        "depth": 2,
+        "dropout": 0.2,
+        "mean_val_acc": 0.7942386666933695,
+        "sd_val_acc": 0.006737513366049352
+      },
+      {
+        "arm": "multimodal",
+        "hidden": 512,
+        "depth": 2,
+        "dropout": 0.5,
+        "mean_val_acc": 0.7974042097727457,
+        "sd_val_acc": 0.008975908754862023
+      },
+      {
+        "arm": "multimodal",
+        "hidden": 1024,
+        "depth": 1,
+        "dropout": 0.2,
+        "mean_val_acc": 0.7913896441459656,
+        "sd_val_acc": 0.004779896019235858
+      },
+      {
+        "arm": "multimodal",
+        "hidden": 1024,
+        "depth": 1,
+        "dropout": 0.5,
+        "mean_val_acc": 0.7910731037457784,
+        "sd_val_acc": 0.005287507948155324
+      },
+      {
+        "arm": "multimodal",
+        "hidden": 1024,
+        "depth": 2,
+        "dropout": 0.2,
+        "mean_val_acc": 0.7980373303095499,
+        "sd_val_acc": 0.003052762679355157
+      },
+      {
+        "arm": "multimodal",
+        "hidden": 1024,
+        "depth": 2,
+        "dropout": 0.5,
+        "mean_val_acc": 0.8027856747309366,
+        "sd_val_acc": 0.011006843516916411
+      }
+    ],
+    "seconds": 1082
+  }
+}

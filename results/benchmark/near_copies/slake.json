@@ -1,0 +1,386 @@
+{
+ "xmlab102/source.jpg": {
+  "correlation": 0.8887170260797211,
+  "train_image": "xmlab240/source.jpg"
+ },
+ "xmlab103/source.jpg": {
+  "correlation": 0.822418125773574,
+  "train_image": "xmlab240/source.jpg"
+ },
+ "xmlab105/source.jpg": {
+  "correlation": 0.845514444549861,
+  "train_image": "xmlab281/source.jpg"
+ },
+ "xmlab124/source.jpg": {
+  "correlation": 0.8222397448624235,
+  "train_image": "xmlab326/source.jpg"
+ },
+ "xmlab13/source.jpg": {
+  "correlation": 0.8937993530192634,
+  "train_image": "xmlab9/source.jpg"
+ },
+ "xmlab130/source.jpg": {
+  "correlation": 0.7951789794702676,
+  "train_image": "xmlab321/source.jpg"
+ },
+ "xmlab135/source.jpg": {
+  "correlation": 0.837671424112417,
+  "train_image": "xmlab336/source.jpg"
+ },
+ "xmlab142/source.jpg": {
+  "correlation": 0.8953057450096553,
+  "train_image": "xmlab137/source.jpg"
+ },
+ "xmlab147/source.jpg": {
+  "correlation": 0.8579150935672281,
+  "train_image": "xmlab365/source.jpg"
+ },
+ "xmlab148/source.jpg": {
+  "correlation": 0.9129418709355887,
+  "train_image": "xmlab365/source.jpg"
+ },
+ "xmlab152/source.jpg": {
+  "correlation": 0.843584411175698,
+  "train_image": "xmlab365/source.jpg"
+ },
+ "xmlab159/source.jpg": {
+  "correlation": 0.8774115467872938,
+  "train_image": "xmlab336/source.jpg"
+ },
+ "xmlab160/source.jpg": {
+  "correlation": 0.8466191918427275,
+  "train_image": "xmlab197/source.jpg"
+ },
+ "xmlab169/source.jpg": {
+  "correlation": 0.956089850555627,
+  "train_image": "xmlab174/source.jpg"
+ },
+ "xmlab173/source.jpg": {
+  "correlation": 0.9469066141021626,
+  "train_image": "xmlab156/source.jpg"
+ },
+ "xmlab18/source.jpg": {
+  "correlation": 0.896195923807223,
+  "train_image": "xmlab38/source.jpg"
+ },
+ "xmlab185/source.jpg": {
+  "correlation": 0.904026156241974,
+  "train_image": "xmlab384/source.jpg"
+ },
+ "xmlab208/source.jpg": {
+  "correlation": 0.9130997667849929,
+  "train_image": "xmlab211/source.jpg"
+ },
+ "xmlab219/source.jpg": {
+  "correlation": 0.8014677608753898,
+  "train_image": "xmlab218/source.jpg"
+ },
+ "xmlab224/source.jpg": {
+  "correlation": 0.8780710428933686,
+  "train_image": "xmlab223/source.jpg"
+ },
+ "xmlab234/source.jpg": {
+  "correlation": 0.9558084831001477,
+  "train_image": "xmlab233/source.jpg"
+ },
+ "xmlab235/source.jpg": {
+  "correlation": 0.8862957090940786,
+  "train_image": "xmlab202/source.jpg"
+ },
+ "xmlab24/source.jpg": {
+  "correlation": 0.8703065028971766,
+  "train_image": "xmlab35/source.jpg"
+ },
+ "xmlab25/source.jpg": {
+  "correlation": 0.751638180878569,
+  "train_image": "xmlab116/source.jpg"
+ },
+ "xmlab250/source.jpg": {
+  "correlation": 0.810137295581935,
+  "train_image": "xmlab249/source.jpg"
+ },
+ "xmlab252/source.jpg": {
+  "correlation": 0.8633969246862203,
+  "train_image": "xmlab251/source.jpg"
+ },
+ "xmlab253/source.jpg": {
+  "correlation": 0.7614708307905212,
+  "train_image": "xmlab273/source.jpg"
+ },
+ "xmlab264/source.jpg": {
+  "correlation": 0.8206108018633076,
+  "train_image": "xmlab276/source.jpg"
+ },
+ "xmlab269/source.jpg": {
+  "correlation": 0.7541034974539278,
+  "train_image": "xmlab260/source.jpg"
+ },
+ "xmlab274/source.jpg": {
+  "correlation": 0.7362132884151094,
+  "train_image": "xmlab273/source.jpg"
+ },
+ "xmlab299/source.jpg": {
+  "correlation": 0.8970235514363255,
+  "train_image": "xmlab297/source.jpg"
+ },
+ "xmlab304/source.jpg": {
+  "correlation": 0.8787321355575357,
+  "train_image": "xmlab192/source.jpg"
+ },
+ "xmlab311/source.jpg": {
+  "correlation": 0.8504718681097562,
+  "train_image": "xmlab369/source.jpg"
+ },
+ "xmlab312/source.jpg": {
+  "correlation": 0.8787573971452134,
+  "train_image": "xmlab137/source.jpg"
+ },
+ "xmlab314/source.jpg": {
+  "correlation": 0.8492477549280169,
+  "train_image": "xmlab300/source.jpg"
+ },
+ "xmlab320/source.jpg": {
+  "correlation": 0.96106518454171,
+  "train_image": "xmlab315/source.jpg"
+ },
+ "xmlab329/source.jpg": {
+  "correlation": 0.8483797869802274,
+  "train_image": "xmlab376/source.jpg"
+ },
+ "xmlab338/source.jpg": {
+  "correlation": 0.7873180585878887,
+  "train_image": "xmlab339/source.jpg"
+ },
+ "xmlab344/source.jpg": {
+  "correlation": 0.8976896755354395,
+  "train_image": "xmlab190/source.jpg"
+ },
+ "xmlab350/source.jpg": {
+  "correlation": 0.8086874669362829,
+  "train_image": "xmlab138/source.jpg"
+ },
+ "xmlab357/source.jpg": {
+  "correlation": 0.8766639318837657,
+  "train_image": "xmlab192/source.jpg"
+ },
+ "xmlab361/source.jpg": {
+  "correlation": 0.901164778760557,
+  "train_image": "xmlab192/source.jpg"
+ },
+ "xmlab367/source.jpg": {
+  "correlation": 0.850902036681189,
+  "train_image": "xmlab181/source.jpg"
+ },
+ "xmlab374/source.jpg": {
+  "correlation": 0.7950448866185891,
+  "train_image": "xmlab150/source.jpg"
+ },
+ "xmlab375/source.jpg": {
+  "correlation": 0.9172408572874181,
+  "train_image": "xmlab384/source.jpg"
+ },
+ "xmlab378/source.jpg": {
+  "correlation": 0.9538924850873418,
+  "train_image": "xmlab137/source.jpg"
+ },
+ "xmlab385/source.jpg": {
+  "correlation": 0.9209587518086134,
+  "train_image": "xmlab328/source.jpg"
+ },
+ "xmlab386/source.jpg": {
+  "correlation": 0.9185095538553384,
+  "train_image": "xmlab137/source.jpg"
+ },
+ "xmlab401/source.jpg": {
+  "correlation": 0.9890304185940255,
+  "train_image": "xmlab402/source.jpg"
+ },
+ "xmlab405/source.jpg": {
+  "correlation": 0.9529182177734459,
+  "train_image": "xmlab403/source.jpg"
+ },
+ "xmlab407/source.jpg": {
+  "correlation": 0.9721835815168538,
+  "train_image": "xmlab406/source.jpg"
+ },
+ "xmlab427/source.jpg": {
+  "correlation": 0.9365745716108557,
+  "train_image": "xmlab410/source.jpg"
+ },
+ "xmlab428/source.jpg": {
+  "correlation": 0.9360031746884816,
+  "train_image": "xmlab430/source.jpg"
+ },
+ "xmlab429/source.jpg": {
+  "correlation": 0.9840102483369323,
+  "train_image": "xmlab430/source.jpg"
+ },
+ "xmlab436/source.jpg": {
+  "correlation": 0.9612946489252825,
+  "train_image": "xmlab524/source.jpg"
+ },
+ "xmlab442/source.jpg": {
+  "correlation": 0.9872168708932032,
+  "train_image": "xmlab441/source.jpg"
+ },
+ "xmlab447/source.jpg": {
+  "correlation": 0.9454352608813901,
+  "train_image": "xmlab74/source.jpg"
+ },
+ "xmlab468/source.jpg": {
+  "correlation": 0.9627785807681175,
+  "train_image": "xmlab533/source.jpg"
+ },
+ "xmlab469/source.jpg": {
+  "correlation": 0.9269569564651274,
+  "train_image": "xmlab75/source.jpg"
+ },
+ "xmlab471/source.jpg": {
+  "correlation": 0.9678760547014655,
+  "train_image": "xmlab45/source.jpg"
+ },
+ "xmlab473/source.jpg": {
+  "correlation": 0.9577683133282133,
+  "train_image": "xmlab472/source.jpg"
+ },
+ "xmlab474/source.jpg": {
+  "correlation": 0.9918512233482473,
+  "train_image": "xmlab472/source.jpg"
+ },
+ "xmlab483/source.jpg": {
+  "correlation": 0.9643830978421516,
+  "train_image": "xmlab477/source.jpg"
+ },
+ "xmlab49/source.jpg": {
+  "correlation": 0.9547407266736329,
+  "train_image": "xmlab79/source.jpg"
+ },
+ "xmlab495/source.jpg": {
+  "correlation": 0.9522951366022343,
+  "train_image": "xmlab486/source.jpg"
+ },
+ "xmlab498/source.jpg": {
+  "correlation": 0.9795891657788314,
+  "train_image": "xmlab479/source.jpg"
+ },
+ "xmlab506/source.jpg": {
+  "correlation": 0.9803731070508294,
+  "train_image": "xmlab507/source.jpg"
+ },
+ "xmlab508/source.jpg": {
+  "correlation": 0.9727851227765508,
+  "train_image": "xmlab511/source.jpg"
+ },
+ "xmlab513/source.jpg": {
+  "correlation": 0.9825463687392985,
+  "train_image": "xmlab512/source.jpg"
+ },
+ "xmlab525/source.jpg": {
+  "correlation": 0.9604434126611217,
+  "train_image": "xmlab523/source.jpg"
+ },
+ "xmlab529/source.jpg": {
+  "correlation": 0.951595169764849,
+  "train_image": "xmlab446/source.jpg"
+ },
+ "xmlab53/source.jpg": {
+  "correlation": 0.937567735744995,
+  "train_image": "xmlab456/source.jpg"
+ },
+ "xmlab532/source.jpg": {
+  "correlation": 0.958267649959779,
+  "train_image": "xmlab48/source.jpg"
+ },
+ "xmlab538/source.jpg": {
+  "correlation": 0.9969688164279197,
+  "train_image": "xmlab537/source.jpg"
+ },
+ "xmlab543/source.jpg": {
+  "correlation": 0.9912243164396705,
+  "train_image": "xmlab542/source.jpg"
+ },
+ "xmlab548/source.jpg": {
+  "correlation": 0.99558549604701,
+  "train_image": "xmlab549/source.jpg"
+ },
+ "xmlab554/source.jpg": {
+  "correlation": 0.9835004230467137,
+  "train_image": "xmlab553/source.jpg"
+ },
+ "xmlab557/source.jpg": {
+  "correlation": 0.9960098682371039,
+  "train_image": "xmlab558/source.jpg"
+ },
+ "xmlab561/source.jpg": {
+  "correlation": 0.9961177344494181,
+  "train_image": "xmlab560/source.jpg"
+ },
+ "xmlab573/source.jpg": {
+  "correlation": 0.9948048220000961,
+  "train_image": "xmlab574/source.jpg"
+ },
+ "xmlab578/source.jpg": {
+  "correlation": 0.9752526651248947,
+  "train_image": "xmlab577/source.jpg"
+ },
+ "xmlab58/source.jpg": {
+  "correlation": 0.9359207359497901,
+  "train_image": "xmlab467/source.jpg"
+ },
+ "xmlab580/source.jpg": {
+  "correlation": 0.9896499925477361,
+  "train_image": "xmlab581/source.jpg"
+ },
+ "xmlab586/source.jpg": {
+  "correlation": 0.963488397738994,
+  "train_image": "xmlab599/source.jpg"
+ },
+ "xmlab604/source.jpg": {
+  "correlation": 0.9971675958362436,
+  "train_image": "xmlab603/source.jpg"
+ },
+ "xmlab605/source.jpg": {
+  "correlation": 0.9976454950851912,
+  "train_image": "xmlab606/source.jpg"
+ },
+ "xmlab622/source.jpg": {
+  "correlation": 0.9971516768276653,
+  "train_image": "xmlab623/source.jpg"
+ },
+ "xmlab628/source.jpg": {
+  "correlation": 0.9982930201041512,
+  "train_image": "xmlab627/source.jpg"
+ },
+ "xmlab629/source.jpg": {
+  "correlation": 0.9982013262848919,
+  "train_image": "xmlab630/source.jpg"
+ },
+ "xmlab634/source.jpg": {
+  "correlation": 0.9762245527625045,
+  "train_image": "xmlab635/source.jpg"
+ },
+ "xmlab71/source.jpg": {
+  "correlation": 0.9648962859493261,
+  "train_image": "xmlab79/source.jpg"
+ },
+ "xmlab77/source.jpg": {
+  "correlation": 0.9412920210795953,
+  "train_image": "xmlab435/source.jpg"
+ },
+ "xmlab82/source.jpg": {
+  "correlation": 0.9792669032890714,
+  "train_image": "xmlab80/source.jpg"
+ },
+ "xmlab85/source.jpg": {
+  "correlation": 0.8632011139909186,
+  "train_image": "xmlab88/source.jpg"
+ },
+ "xmlab90/source.jpg": {
+  "correlation": 0.8768899403955409,
+  "train_image": "xmlab256/source.jpg"
+ },
+ "xmlab93/source.jpg": {
+  "correlation": 0.8373704241298688,
+  "train_image": "xmlab118/source.jpg"
+ }
+}

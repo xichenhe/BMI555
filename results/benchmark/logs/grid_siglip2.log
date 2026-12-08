@@ -1,0 +1,4 @@
+slake             siglip2     question-only 55.5  image-only 17.8  multimodal 80.6  (1106 s)
+vqa_rad           siglip2     question-only 40.7  image-only 31.9  multimodal 39.3  (222 s)
+path_vqa          siglip2     question-only 49.1  image-only 27.0  multimodal 60.4  (1811 s)
+vqa_rad_official  siglip2     question-only 36.1  image-only 28.2  multimodal 39.3  (150 s)

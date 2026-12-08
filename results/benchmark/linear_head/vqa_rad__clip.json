@@ -1,0 +1,124 @@
+{
+  "train_settings": {
+    "weight_decay": 0.01,
+    "batch_size": 128,
+    "max_epochs": 400,
+    "patience": 40
+  },
+  "n_seeds": 10,
+  "learning_rate": {
+    "question_only": 0.1,
+    "multimodal": 0.3
+  },
+  "tuning": [
+    {
+      "arm": "question_only",
+      "lr": 0.001,
+      "mean_val_acc": 0.302827388048172,
+      "sd_val_acc": 0.010065280971993535
+    },
+    {
+      "arm": "question_only",
+      "lr": 0.003,
+      "mean_val_acc": 0.3110119203726451,
+      "sd_val_acc": 0.015193869615971637
+    },
+    {
+      "arm": "question_only",
+      "lr": 0.01,
+      "mean_val_acc": 0.3311012089252472,
+      "sd_val_acc": 0.0012887233633328851
+    },
+    {
+      "arm": "question_only",
+      "lr": 0.03,
+      "mean_val_acc": 0.3444940745830536,
+      "sd_val_acc": 0.0012887233633328851
+    },
+    {
+      "arm": "question_only",
+      "lr": 0.1,
+      "mean_val_acc": 0.3519345323244731,
+      "sd_val_acc": 0.0025774639330446237
+    },
+    {
+      "arm": "question_only",
+      "lr": 0.3,
+      "mean_val_acc": 0.3489583532015483,
+      "sd_val_acc": 0.0034096577866419902
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.001,
+      "mean_val_acc": 0.3229166666666667,
+      "sd_val_acc": 0.009021097956087904
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.003,
+      "mean_val_acc": 0.3333333432674408,
+      "sd_val_acc": 0.0025774467266657703
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.01,
+      "mean_val_acc": 0.3348214328289032,
+      "sd_val_acc": 0.0
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.03,
+      "mean_val_acc": 0.3534226417541504,
+      "sd_val_acc": 0.009021093039980664
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.1,
+      "mean_val_acc": 0.3601190646489461,
+      "sd_val_acc": 0.0034096545349559873
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.3,
+      "mean_val_acc": 0.3638392984867096,
+      "sd_val_acc": 0.008048103754375938
+    }
+  ],
+  "val_acc": {
+    "question_only": {
+      "mean": 0.3515625178813934,
+      "sd": 0.005287455381700428
+    },
+    "multimodal": {
+      "mean": 0.3649553686380386,
+      "sd": 0.006247338995077218
+    }
+  },
+  "best_epochs": {
+    "question_only": [
+      30,
+      60,
+      52,
+      44,
+      43,
+      48,
+      37,
+      41,
+      21,
+      47
+    ],
+    "multimodal": [
+      29,
+      42,
+      88,
+      27,
+      13,
+      32,
+      21,
+      58,
+      23,
+      30
+    ]
+  },
+  "seconds": 28
+}

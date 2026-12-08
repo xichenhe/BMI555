@@ -1,0 +1,4 @@
+slake             clip        question-only 55.3  image-only 17.7  multimodal 77.5  (1082 s)
+vqa_rad           clip        question-only 37.1  image-only 29.9  multimodal 37.1  (205 s)
+path_vqa          clip        question-only 48.7  image-only 26.9  multimodal 59.2  (1668 s)
+vqa_rad_official  clip        question-only 36.3  image-only 27.5  multimodal 38.2  (244 s)

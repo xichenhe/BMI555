@@ -1,0 +1,18 @@
+{
+  "image_only": {
+    "hidden": 1024,
+    "depth": 2,
+    "dropout": 0.5
+  },
+  "question_only": {
+    "hidden": 1024,
+    "depth": 2,
+    "dropout": 0.2
+  },
+  "multimodal": {
+    "hidden": 1024,
+    "depth": 2,
+    "dropout": 0.5
+  },
+  "contrastive_lambda": 0.1
+}

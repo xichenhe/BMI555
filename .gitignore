@@ -1,0 +1,15 @@
+# Python and editor
+__pycache__/
+*.pyc
+.venv/
+.idea/
+
+# Datasets, downloaded encoder weights and extracted features (about 10 GB; rebuilt by steps 1, 4, 5, 6 and 11)
+Slake/
+datasets/
+models/
+features/
+
+# Trained answer heads (several files are over GitHub's 100 MB limit)
+results/**/models/
+*.pt

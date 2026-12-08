@@ -1,0 +1,4 @@
+slake             pubmedclip  question-only 55.2  image-only 17.8  multimodal 79.7  nearest neighbour 77.2
+vqa_rad           pubmedclip  question-only 41.1  image-only 31.3  multimodal 37.3  nearest neighbour 34.4
+path_vqa          pubmedclip  question-only 48.7  image-only 27.0  multimodal 57.8  nearest neighbour 47.6
+vqa_rad_official  pubmedclip  question-only 38.0  image-only 27.2  multimodal 37.4  nearest neighbour 30.2

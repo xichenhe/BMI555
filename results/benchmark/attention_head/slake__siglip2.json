@@ -1,0 +1,97 @@
+{
+  "network": {
+    "hidden": 512,
+    "depth": 2,
+    "dropout": 0.5
+  },
+  "attention": {
+    "size": 256,
+    "heads": 4,
+    "tokens": 196,
+    "token_dim": 768
+  },
+  "train_settings": {
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch_size": 128,
+    "max_epochs": 400,
+    "patience": 40
+  },
+  "n_seeds": 10,
+  "tuning": [
+    {
+      "hidden": 512,
+      "depth": 1,
+      "dropout": 0.2,
+      "mean_val_acc": 0.806584358215332,
+      "sd_val_acc": 0.0005482984685300772
+    },
+    {
+      "hidden": 512,
+      "depth": 1,
+      "dropout": 0.5,
+      "mean_val_acc": 0.8072174588839213,
+      "sd_val_acc": 0.0009496510030397892
+    },
+    {
+      "hidden": 512,
+      "depth": 2,
+      "dropout": 0.2,
+      "mean_val_acc": 0.8018360137939453,
+      "sd_val_acc": 0.007964392248592241
+    },
+    {
+      "hidden": 512,
+      "depth": 2,
+      "dropout": 0.5,
+      "mean_val_acc": 0.8138651450475057,
+      "sd_val_acc": 0.005930664056010077
+    },
+    {
+      "hidden": 1024,
+      "depth": 1,
+      "dropout": 0.2,
+      "mean_val_acc": 0.8031022349993387,
+      "sd_val_acc": 0.00829713749305537
+    },
+    {
+      "hidden": 1024,
+      "depth": 1,
+      "dropout": 0.5,
+      "mean_val_acc": 0.803418775399526,
+      "sd_val_acc": 0.009638084180074351
+    },
+    {
+      "hidden": 1024,
+      "depth": 2,
+      "dropout": 0.2,
+      "mean_val_acc": 0.8059512376785278,
+      "sd_val_acc": 0.011797820611409774
+    },
+    {
+      "hidden": 1024,
+      "depth": 2,
+      "dropout": 0.5,
+      "mean_val_acc": 0.811649223168691,
+      "sd_val_acc": 0.0033351382640031953
+    }
+  ],
+  "val_acc": {
+    "mean": 0.8028489768505096,
+    "sd": 0.0042986285259598005
+  },
+  "best_epochs": [
+    53,
+    82,
+    69,
+    77,
+    87,
+    54,
+    74,
+    115,
+    50,
+    95
+  ],
+  "n_parameters": 1543004,
+  "seconds": 712
+}

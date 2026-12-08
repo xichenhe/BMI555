@@ -1,0 +1,4 @@
+slake             siglip2     question-only 56.1  image-only 18.1  multimodal 81.3  nearest neighbour 79.2
+vqa_rad           siglip2     question-only 40.9  image-only 31.5  multimodal 38.8  nearest neighbour 33.3
+path_vqa          siglip2     question-only 49.3  image-only 27.0  multimodal 60.9  nearest neighbour 53.4
+vqa_rad_official  siglip2     question-only 42.7  image-only 28.2  multimodal 38.9  nearest neighbour 31.0

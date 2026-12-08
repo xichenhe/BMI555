@@ -1,0 +1,4 @@
+slake     biomedclip  hybrid head: multimodal 80.7  network {'hidden': 1024, 'depth': 2, 'dropout': 0.5}  mean best epoch 87  1482 s
+slake     pubmedclip  hybrid head: multimodal 77.6  network {'hidden': 512, 'depth': 2, 'dropout': 0.2}  mean best epoch 72  568 s
+slake     clip        hybrid head: multimodal 77.2  network {'hidden': 1024, 'depth': 2, 'dropout': 0.5}  mean best epoch 96  1026 s
+slake     siglip2     hybrid head: multimodal 78.5  network {'hidden': 1024, 'depth': 2, 'dropout': 0.5}  mean best epoch 69  1183 s

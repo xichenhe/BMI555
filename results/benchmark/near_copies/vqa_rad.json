@@ -1,0 +1,254 @@
+{
+ "033b22d5761a35ef.jpg": {
+  "correlation": 0.806531800238447,
+  "train_image": "4587458c15ee6d66.jpg"
+ },
+ "094c90353d36bbca.jpg": {
+  "correlation": 0.8318112691169253,
+  "train_image": "30c3473797dc3a0a.jpg"
+ },
+ "0e86f76cd25cf5cd.jpg": {
+  "correlation": 0.8665550979843848,
+  "train_image": "907cba9b86861731.jpg"
+ },
+ "0eb67cab7b2c5fd3.jpg": {
+  "correlation": 0.7495961065095572,
+  "train_image": "96041d996cd160c0.jpg"
+ },
+ "0ff2b371d4a0542a.jpg": {
+  "correlation": 0.8388119676054466,
+  "train_image": "686a8388cf6aad89.jpg"
+ },
+ "17754767947d9321.jpg": {
+  "correlation": 0.778172926208291,
+  "train_image": "ce976e5c4380f8ac.jpg"
+ },
+ "1abe2bd9fa4af43c.jpg": {
+  "correlation": 0.7088925113484057,
+  "train_image": "8980f9652a79259e.jpg"
+ },
+ "1f2204c94a481ee2.jpg": {
+  "correlation": 0.8546124101032121,
+  "train_image": "c48d450e38af8804.jpg"
+ },
+ "2ba164e0ffe9ec1d.jpg": {
+  "correlation": 0.7827923430455658,
+  "train_image": "634a239d836cc52f.jpg"
+ },
+ "340253c6c876dd57.jpg": {
+  "correlation": 0.8319256707139656,
+  "train_image": "f7b0bde1a8842386.jpg"
+ },
+ "35f451a85eb85702.jpg": {
+  "correlation": 0.5525685714874362,
+  "train_image": "05b05f4d510bf27f.jpg"
+ },
+ "36ab74f87e9af8d1.jpg": {
+  "correlation": 0.9085580648719574,
+  "train_image": "e79b09dc216f9c22.jpg"
+ },
+ "3e0bab75d322a4f5.jpg": {
+  "correlation": 0.7963514666846238,
+  "train_image": "43a548a2aad04d9b.jpg"
+ },
+ "44bc234faf1f8f80.jpg": {
+  "correlation": 0.8460601178954668,
+  "train_image": "b5c1524a75674498.jpg"
+ },
+ "470495ae9f90b839.jpg": {
+  "correlation": 0.8074471799579254,
+  "train_image": "dd6da9efcc427abf.jpg"
+ },
+ "478804bcd7f46540.jpg": {
+  "correlation": 0.8579846935651484,
+  "train_image": "c48d450e38af8804.jpg"
+ },
+ "48d63e5814f4f3f0.jpg": {
+  "correlation": 0.7783827903267789,
+  "train_image": "96041d996cd160c0.jpg"
+ },
+ "4bcff5d06e12a8da.jpg": {
+  "correlation": 0.7922356727130195,
+  "train_image": "41b14b8f825dbaa6.jpg"
+ },
+ "51d612fcbf61d837.jpg": {
+  "correlation": 0.7842763185395952,
+  "train_image": "df04e4651cf664e5.jpg"
+ },
+ "64e7b02f7954ef1f.jpg": {
+  "correlation": 0.7692215331777874,
+  "train_image": "3c4a8aa03cb214a3.jpg"
+ },
+ "651dcb4e3a7b39bb.jpg": {
+  "correlation": 0.8391826166856164,
+  "train_image": "df04e4651cf664e5.jpg"
+ },
+ "6851ab0082e72e16.jpg": {
+  "correlation": 0.495125666515155,
+  "train_image": "ecb9e44b81c028e4.jpg"
+ },
+ "6a46f3b529fb28a7.jpg": {
+  "correlation": 0.8658265129349633,
+  "train_image": "6ff8b2d89058644f.jpg"
+ },
+ "6ef7aaa2e6a46a8b.jpg": {
+  "correlation": 0.8830056059163015,
+  "train_image": "d04da6c017df0bee.jpg"
+ },
+ "6f9e1a1ef013086d.jpg": {
+  "correlation": 0.8682262573068935,
+  "train_image": "1e810b17b992a703.jpg"
+ },
+ "749bdc7d17ecc6d6.jpg": {
+  "correlation": 0.7117589511486078,
+  "train_image": "e06d5923737539e5.jpg"
+ },
+ "753b80ac0b14a5ef.jpg": {
+  "correlation": 0.6145732512572222,
+  "train_image": "f08498bd1f1799c2.jpg"
+ },
+ "7a46980226854177.jpg": {
+  "correlation": 0.7755897039738426,
+  "train_image": "8dbdd6beb239fb0e.jpg"
+ },
+ "7d067971730c2848.jpg": {
+  "correlation": 0.814826416163486,
+  "train_image": "5245b9c332e411ee.jpg"
+ },
+ "7e7225a2480fec30.jpg": {
+  "correlation": 0.7822037878101447,
+  "train_image": "df04e4651cf664e5.jpg"
+ },
+ "807b5d7b659003ed.jpg": {
+  "correlation": 0.7873802040957494,
+  "train_image": "df04e4651cf664e5.jpg"
+ },
+ "811ce0a9447ab5f4.jpg": {
+  "correlation": 0.8260554868766091,
+  "train_image": "8f8681a4f5ead539.jpg"
+ },
+ "85ac613711b53d6d.jpg": {
+  "correlation": 0.6224673905175861,
+  "train_image": "394110461f667d13.jpg"
+ },
+ "888193fa19354d67.jpg": {
+  "correlation": 0.5764380000362184,
+  "train_image": "a416e38e0efa6531.jpg"
+ },
+ "8d1101f816addc10.jpg": {
+  "correlation": 0.7182012968225326,
+  "train_image": "686a8388cf6aad89.jpg"
+ },
+ "944e4d7bfee31267.jpg": {
+  "correlation": 0.8410021493599307,
+  "train_image": "96041d996cd160c0.jpg"
+ },
+ "961f63ef0e0501d7.jpg": {
+  "correlation": 0.6857928881733137,
+  "train_image": "525f8454b91173f8.jpg"
+ },
+ "98445e47339ab93d.jpg": {
+  "correlation": 0.6611378901521998,
+  "train_image": "d5133b12c19062fb.jpg"
+ },
+ "a0a556d46eab975d.jpg": {
+  "correlation": 0.7720905740151986,
+  "train_image": "c87f0cee0af2df5e.jpg"
+ },
+ "a36aedaf87f88e05.jpg": {
+  "correlation": 0.8998293279181742,
+  "train_image": "d0003eae999d5aef.jpg"
+ },
+ "b111ec81b85c959d.jpg": {
+  "correlation": 0.8337827200410304,
+  "train_image": "96f1647a89b63cb8.jpg"
+ },
+ "b8a24a00edfa396a.jpg": {
+  "correlation": 0.7314747413179217,
+  "train_image": "41b14b8f825dbaa6.jpg"
+ },
+ "b8cbe7510df2091d.jpg": {
+  "correlation": 0.7573465498297387,
+  "train_image": "ed39e0f554f1a37b.jpg"
+ },
+ "b9dcb1671b44f87d.jpg": {
+  "correlation": 0.8709191274966696,
+  "train_image": "907cba9b86861731.jpg"
+ },
+ "ba17cb986e903fa7.jpg": {
+  "correlation": 0.875952239720579,
+  "train_image": "d04da6c017df0bee.jpg"
+ },
+ "ba9be1a98d8b75fa.jpg": {
+  "correlation": 0.8103856622427599,
+  "train_image": "749c046720421b38.jpg"
+ },
+ "bd6b6e8592fe57a8.jpg": {
+  "correlation": 0.883623537970369,
+  "train_image": "1988a6f800fcfbfe.jpg"
+ },
+ "bef6cdbe36fffbbe.jpg": {
+  "correlation": 0.7524555753621935,
+  "train_image": "43a548a2aad04d9b.jpg"
+ },
+ "c1561b103ffe0f9b.jpg": {
+  "correlation": 0.8404048899463908,
+  "train_image": "ea24f2953f7bb496.jpg"
+ },
+ "c6a7d94895c5ddc7.jpg": {
+  "correlation": 0.8499774057249176,
+  "train_image": "638f1079a9fb0ea5.jpg"
+ },
+ "c7ed9f3765333ebf.jpg": {
+  "correlation": 0.7899555676150485,
+  "train_image": "d0003eae999d5aef.jpg"
+ },
+ "cbb8391fc39e4b8f.jpg": {
+  "correlation": 0.7120321910944978,
+  "train_image": "df04e4651cf664e5.jpg"
+ },
+ "cf9b329b0dec7330.jpg": {
+  "correlation": 0.836831929205593,
+  "train_image": "d04da6c017df0bee.jpg"
+ },
+ "d432684a7bca9d31.jpg": {
+  "correlation": 0.6541948397441391,
+  "train_image": "f08498bd1f1799c2.jpg"
+ },
+ "d75639c0a69061d0.jpg": {
+  "correlation": 0.8705891119298965,
+  "train_image": "5c399ccaceeb05bc.jpg"
+ },
+ "dee16046e889da21.jpg": {
+  "correlation": 0.7480626453824538,
+  "train_image": "05b05f4d510bf27f.jpg"
+ },
+ "dfc468e607e08f12.jpg": {
+  "correlation": 0.7694869334574497,
+  "train_image": "634a239d836cc52f.jpg"
+ },
+ "e7332d1a891e5847.jpg": {
+  "correlation": 0.8532136291132245,
+  "train_image": "43a548a2aad04d9b.jpg"
+ },
+ "e7bc79d7609064c7.jpg": {
+  "correlation": 0.8370425967218247,
+  "train_image": "e10082414564e2f7.jpg"
+ },
+ "e8249bbd78207037.jpg": {
+  "correlation": 0.902310475558195,
+  "train_image": "3a56c06c46e35dee.jpg"
+ },
+ "ef306bfa43f0a961.jpg": {
+  "correlation": 0.8736219093803458,
+  "train_image": "44b082fb5054204b.jpg"
+ },
+ "f9176a3c889433b6.jpg": {
+  "correlation": 0.8781308869075511,
+  "train_image": "bdb06d5aab22aa22.jpg"
+ },
+ "f9a685f1004c7158.jpg": {
+  "correlation": 0.7780487765752684,
+  "train_image": "ecb9e44b81c028e4.jpg"
+ }
+}

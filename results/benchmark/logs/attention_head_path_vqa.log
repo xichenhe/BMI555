@@ -1,0 +1,4 @@
+path_vqa  biomedclip  attention head: multimodal 54.4  network {'hidden': 1024, 'depth': 2, 'dropout': 0.2}  mean best epoch 75  3720 s
+path_vqa  pubmedclip  attention head: multimodal 54.1  network {'hidden': 1024, 'depth': 1, 'dropout': 0.5}  mean best epoch 50  2333 s
+path_vqa  clip        attention head: multimodal 56.9  network {'hidden': 512, 'depth': 1, 'dropout': 0.5}  mean best epoch 122  3456 s
+path_vqa  siglip2     attention head: multimodal 57.5  network {'hidden': 1024, 'depth': 1, 'dropout': 0.2}  mean best epoch 65  2758 s

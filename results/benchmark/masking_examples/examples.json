@@ -1,0 +1,86 @@
+[
+  {
+    "file": "example_1.png",
+    "image": "xmlab13/source.jpg",
+    "question": "does the picture contain liver?",
+    "answer": "yes",
+    "masked_region": [
+      "Liver"
+    ],
+    "panels": [
+      "original",
+      "target masked",
+      "control masked"
+    ]
+  },
+  {
+    "file": "example_2.png",
+    "image": "xmlab13/source.jpg",
+    "question": "does the picture contain spleen?",
+    "answer": "yes",
+    "masked_region": [
+      "Spleen"
+    ],
+    "panels": [
+      "original",
+      "target masked",
+      "control masked"
+    ]
+  },
+  {
+    "file": "example_3.png",
+    "image": "xmlab18/source.jpg",
+    "question": "does the picture contain liver?",
+    "answer": "yes",
+    "masked_region": [
+      "Liver"
+    ],
+    "panels": [
+      "original",
+      "target masked",
+      "control masked"
+    ]
+  },
+  {
+    "file": "example_4.png",
+    "image": "xmlab18/source.jpg",
+    "question": "does the picture contain kidney?",
+    "answer": "yes",
+    "masked_region": [
+      "Left Kidney"
+    ],
+    "panels": [
+      "original",
+      "target masked",
+      "control masked"
+    ]
+  },
+  {
+    "file": "example_5.png",
+    "image": "xmlab18/source.jpg",
+    "question": "does the picture contain spleen?",
+    "answer": "yes",
+    "masked_region": [
+      "Spleen"
+    ],
+    "panels": [
+      "original",
+      "target masked",
+      "control masked"
+    ]
+  },
+  {
+    "file": "example_6.png",
+    "image": "xmlab208/source.jpg",
+    "question": "does the picture contain liver?",
+    "answer": "yes",
+    "masked_region": [
+      "Liver"
+    ],
+    "panels": [
+      "original",
+      "target masked",
+      "control masked"
+    ]
+  }
+]

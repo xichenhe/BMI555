@@ -1,0 +1,100 @@
+{
+  "train_settings": {
+    "weight_decay": 0.01,
+    "batch_size": 128,
+    "max_epochs": 400,
+    "patience": 40
+  },
+  "n_seeds": 10,
+  "learning_rate": {
+    "question_only": 0.01,
+    "multimodal": 0.01
+  },
+  "tuning": [
+    {
+      "arm": "question_only",
+      "lr": 0.001,
+      "mean_val_acc": 0.47012100617090863,
+      "sd_val_acc": 0.0006054445541613155
+    },
+    {
+      "arm": "question_only",
+      "lr": 0.003,
+      "mean_val_acc": 0.4723599354426066,
+      "sd_val_acc": 0.0011232656828917176
+    },
+    {
+      "arm": "question_only",
+      "lr": 0.01,
+      "mean_val_acc": 0.4726264576117198,
+      "sd_val_acc": 0.0007557657637375134
+    },
+    {
+      "arm": "question_only",
+      "lr": 0.03,
+      "mean_val_acc": 0.47177354494730633,
+      "sd_val_acc": 0.0017298367577199382
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.001,
+      "mean_val_acc": 0.5823871294657389,
+      "sd_val_acc": 0.0001846588578505237
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.003,
+      "mean_val_acc": 0.5816940863927206,
+      "sd_val_acc": 9.232942892526185e-05
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.01,
+      "mean_val_acc": 0.582813560962677,
+      "sd_val_acc": 0.001292646417711372
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.03,
+      "mean_val_acc": 0.5765232841173807,
+      "sd_val_acc": 0.0012490437058478502
+    }
+  ],
+  "val_acc": {
+    "question_only": {
+      "mean": 0.47302094995975497,
+      "sd": 0.0009559790245941093
+    },
+    "multimodal": {
+      "mean": 0.5820246279239655,
+      "sd": 0.0007914021301386764
+    }
+  },
+  "best_epochs": {
+    "question_only": [
+      35,
+      39,
+      48,
+      71,
+      42,
+      33,
+      61,
+      20,
+      58,
+      55
+    ],
+    "multimodal": [
+      143,
+      57,
+      42,
+      71,
+      47,
+      101,
+      87,
+      78,
+      47,
+      31
+    ]
+  },
+  "seconds": 423
+}

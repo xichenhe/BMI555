@@ -1,0 +1,106 @@
+{
+  "train_settings": {
+    "weight_decay": 0.01,
+    "batch_size": 128,
+    "max_epochs": 400,
+    "patience": 40
+  },
+  "n_seeds": 10,
+  "learning_rate": {
+    "question_only": 0.01,
+    "multimodal": 0.03
+  },
+  "tuning": [
+    {
+      "arm": "question_only",
+      "lr": 0.001,
+      "mean_val_acc": 0.5796137849489847,
+      "sd_val_acc": 0.003838054866952834
+    },
+    {
+      "arm": "question_only",
+      "lr": 0.003,
+      "mean_val_acc": 0.5865780115127563,
+      "sd_val_acc": 0.004487959632701924
+    },
+    {
+      "arm": "question_only",
+      "lr": 0.01,
+      "mean_val_acc": 0.5919594764709473,
+      "sd_val_acc": 0.0010965969370601543
+    },
+    {
+      "arm": "question_only",
+      "lr": 0.03,
+      "mean_val_acc": 0.5887939135233561,
+      "sd_val_acc": 0.003289756398422757
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.001,
+      "mean_val_acc": 0.73820827404658,
+      "sd_val_acc": 0.007734578541109471
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.003,
+      "mean_val_acc": 0.7413738369941711,
+      "sd_val_acc": 0.0005482984685300772
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.01,
+      "mean_val_acc": 0.7480215231577555,
+      "sd_val_acc": 0.0029012902669586066
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.03,
+      "mean_val_acc": 0.7505539457003275,
+      "sd_val_acc": 0.002741423517134974
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.1,
+      "mean_val_acc": 0.741057276725769,
+      "sd_val_acc": 0.004873325310964176
+    }
+  ],
+  "val_acc": {
+    "question_only": {
+      "mean": 0.5930674076080322,
+      "sd": 0.00258144284801627
+    },
+    "multimodal": {
+      "mean": 0.7493826925754548,
+      "sd": 0.000700736025405406
+    }
+  },
+  "best_epochs": {
+    "question_only": [
+      48,
+      34,
+      99,
+      77,
+      68,
+      60,
+      73,
+      70,
+      92,
+      83
+    ],
+    "multimodal": [
+      60,
+      62,
+      77,
+      67,
+      55,
+      76,
+      58,
+      90,
+      28,
+      122
+    ]
+  },
+  "seconds": 133
+}

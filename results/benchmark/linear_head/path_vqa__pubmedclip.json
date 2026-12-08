@@ -1,0 +1,106 @@
+{
+  "train_settings": {
+    "weight_decay": 0.01,
+    "batch_size": 128,
+    "max_epochs": 400,
+    "patience": 40
+  },
+  "n_seeds": 10,
+  "learning_rate": {
+    "question_only": 0.03,
+    "multimodal": 0.003
+  },
+  "tuning": [
+    {
+      "arm": "question_only",
+      "lr": 0.001,
+      "mean_val_acc": 0.459779292345047,
+      "sd_val_acc": 0.00015991926193237305
+    },
+    {
+      "arm": "question_only",
+      "lr": 0.003,
+      "mean_val_acc": 0.46164507667223614,
+      "sd_val_acc": 0.0009639772030761218
+    },
+    {
+      "arm": "question_only",
+      "lr": 0.01,
+      "mean_val_acc": 0.46409722169240314,
+      "sd_val_acc": 0.00042312349326316585
+    },
+    {
+      "arm": "question_only",
+      "lr": 0.03,
+      "mean_val_acc": 0.46457698941230774,
+      "sd_val_acc": 0.0013663804217349613
+    },
+    {
+      "arm": "question_only",
+      "lr": 0.1,
+      "mean_val_acc": 0.4581800599892934,
+      "sd_val_acc": 0.0031460571763108156
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.001,
+      "mean_val_acc": 0.5502958496411642,
+      "sd_val_acc": 0.0004231403896292614
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.003,
+      "mean_val_acc": 0.5535476207733154,
+      "sd_val_acc": 0.0009370634029355743
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.01,
+      "mean_val_acc": 0.5531744758288065,
+      "sd_val_acc": 0.00031986832664991714
+    },
+    {
+      "arm": "multimodal",
+      "lr": 0.03,
+      "mean_val_acc": 0.5496561527252197,
+      "sd_val_acc": 0.00209738054051158
+    }
+  ],
+  "val_acc": {
+    "question_only": {
+      "mean": 0.46422516703605654,
+      "sd": 0.0012700212330323775
+    },
+    "multimodal": {
+      "mean": 0.5531744718551636,
+      "sd": 0.0009565760926762174
+    }
+  },
+  "best_epochs": {
+    "question_only": [
+      20,
+      54,
+      36,
+      77,
+      24,
+      30,
+      118,
+      19,
+      52,
+      63
+    ],
+    "multimodal": [
+      138,
+      233,
+      158,
+      197,
+      209,
+      212,
+      239,
+      180,
+      170,
+      177
+    ]
+  },
+  "seconds": 621
+}

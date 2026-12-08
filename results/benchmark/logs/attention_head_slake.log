@@ -1,0 +1,4 @@
+slake     biomedclip  attention head: multimodal 80.4  network {'hidden': 1024, 'depth': 1, 'dropout': 0.2}  mean best epoch 72  631 s
+slake     pubmedclip  attention head: multimodal 77.7  network {'hidden': 512, 'depth': 1, 'dropout': 0.5}  mean best epoch 63  378 s
+slake     clip        attention head: multimodal 77.0  network {'hidden': 1024, 'depth': 2, 'dropout': 0.5}  mean best epoch 78  793 s
+slake     siglip2     attention head: multimodal 78.2  network {'hidden': 512, 'depth': 2, 'dropout': 0.5}  mean best epoch 76  712 s

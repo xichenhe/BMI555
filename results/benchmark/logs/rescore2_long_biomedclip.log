@@ -1,0 +1,4 @@
+slake             biomedclip  question-only 55.6  image-only 18.1  multimodal 83.1  nearest neighbour 79.5
+vqa_rad           biomedclip  question-only 37.8  image-only 27.3  multimodal 38.0  nearest neighbour 40.0
+path_vqa          biomedclip  question-only 48.1  image-only 26.9  multimodal 59.2  nearest neighbour 52.4
+vqa_rad_official  biomedclip  question-only 36.6  image-only 26.5  multimodal 37.2  nearest neighbour 33.5

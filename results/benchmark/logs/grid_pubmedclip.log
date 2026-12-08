@@ -1,0 +1,4 @@
+slake             pubmedclip  question-only 55.2  image-only 17.8  multimodal 79.7  (1425 s)
+vqa_rad           pubmedclip  question-only 41.1  image-only 31.3  multimodal 37.3  (218 s)
+path_vqa          pubmedclip  question-only 48.7  image-only 27.0  multimodal 57.8  (1707 s)
+vqa_rad_official  pubmedclip  question-only 38.0  image-only 27.2  multimodal 37.4  (65 s)

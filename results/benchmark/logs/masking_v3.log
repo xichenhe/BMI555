@@ -1,0 +1,7 @@
+{'test_items': 1061, 'items_naming_a_boxed_region': 223, 'linked_items': 209, 'regions': 131, 'images': 75, 'dropped_regions': 6, 'mean_area_share': 0.04322082082733853, 'median_area_share': 0.0234375, 'regions_smaller_than_one_patch': {'16': 29, '32': 62}, 'pixel_change': {'mean colour': {'target': 86.26797614572686, 'control': 78.93811041666588}, 'black': {'target': 123.68095794717446, 'control': 109.0428155217897}, 'mid-grey': {'target': 43.59604196527453, 'control': 56.31670847672837}}, 'controls_on_other_box': 1099, 'regions_with_overlapping_boxes': 27, 'control_area_ratio': 1.0431756840787694, 'target_grey': 123.68095794717446, 'control_grey': 109.0428155217897, 'target_foreground': 0.9339337554455706, 'control_foreground': 0.8796281923348134, 'relaxed_controls': 414}
+biomedclip  linked items 208: drop target 3.1  control 2.4  gap CI [-1.6, 3.1]  agreement 1.0000
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 53025.00it/s]
+pubmedclip  linked items 208: drop target 5.5  control 1.6  gap CI [1.7, 6.1]  agreement 1.0000
+clip        linked items 208: drop target 3.5  control 2.2  gap CI [-0.3, 2.8]  agreement 1.0000
+siglip2     linked items 208: drop target 2.1  control -0.3  gap CI [0.8, 4.2]  agreement 1.0000
+wrote C:\Users\Season\Documents\00-Emory\2026-Fall\BMI555\FinalProject\results\benchmark\masking_summary.md

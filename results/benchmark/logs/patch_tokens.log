@@ -1,0 +1,13 @@
+slake     biomedclip  {'n_images': 642, 'n_tokens': 196, 'grid': 14, 'token_dim': 768, 'max_abs_difference_pooled_vs_step_6': 0.0, 'max_abs_float16_rounding': 0.015625, 'file_mb': 184.3, 'seconds': 4.2}
+vqa_rad   biomedclip  {'n_images': 314, 'n_tokens': 196, 'grid': 14, 'token_dim': 768, 'max_abs_difference_pooled_vs_step_6': 0.0, 'max_abs_float16_rounding': 0.015625, 'file_mb': 90.2, 'seconds': 2.3}
+path_vqa  biomedclip  {'n_images': 4288, 'n_tokens': 196, 'grid': 14, 'token_dim': 768, 'max_abs_difference_pooled_vs_step_6': 0.0, 'max_abs_float16_rounding': 0.015625, 'file_mb': 1231.1, 'seconds': 39.7}
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 72303.06it/s]
+slake     pubmedclip  {'n_images': 642, 'n_tokens': 49, 'grid': 7, 'token_dim': 768, 'max_abs_difference_pooled_vs_step_6': 0.0, 'max_abs_float16_rounding': 0.0078105926513671875, 'file_mb': 46.1, 'seconds': 2.7}
+vqa_rad   pubmedclip  {'n_images': 314, 'n_tokens': 49, 'grid': 7, 'token_dim': 768, 'max_abs_difference_pooled_vs_step_6': 0.0, 'max_abs_float16_rounding': 0.0078125, 'file_mb': 22.5, 'seconds': 1.7}
+path_vqa  pubmedclip  {'n_images': 4288, 'n_tokens': 49, 'grid': 7, 'token_dim': 768, 'max_abs_difference_pooled_vs_step_6': 0.0, 'max_abs_float16_rounding': 0.0078105926513671875, 'file_mb': 307.8, 'seconds': 31.8}
+slake     clip        {'n_images': 642, 'n_tokens': 196, 'grid': 14, 'token_dim': 768, 'max_abs_difference_pooled_vs_step_6': 0.0, 'max_abs_float16_rounding': 0.00390625, 'file_mb': 184.3, 'seconds': 4.6}
+vqa_rad   clip        {'n_images': 314, 'n_tokens': 196, 'grid': 14, 'token_dim': 768, 'max_abs_difference_pooled_vs_step_6': 0.0, 'max_abs_float16_rounding': 0.00390625, 'file_mb': 90.2, 'seconds': 2.4}
+path_vqa  clip        {'n_images': 4288, 'n_tokens': 196, 'grid': 14, 'token_dim': 768, 'max_abs_difference_pooled_vs_step_6': 0.0, 'max_abs_float16_rounding': 0.00390625, 'file_mb': 1231.1, 'seconds': 40.8}
+slake     siglip2     {'n_images': 642, 'n_tokens': 196, 'grid': 14, 'token_dim': 768, 'max_abs_difference_pooled_vs_step_6': 0.0, 'max_abs_float16_rounding': 0.015625, 'file_mb': 184.3, 'seconds': 4.1}
+vqa_rad   siglip2     {'n_images': 314, 'n_tokens': 196, 'grid': 14, 'token_dim': 768, 'max_abs_difference_pooled_vs_step_6': 0.0, 'max_abs_float16_rounding': 0.015621185302734375, 'file_mb': 90.2, 'seconds': 2.3}
+path_vqa  siglip2     {'n_images': 4288, 'n_tokens': 196, 'grid': 14, 'token_dim': 768, 'max_abs_difference_pooled_vs_step_6': 0.0, 'max_abs_float16_rounding': 0.015625, 'file_mb': 1231.1, 'seconds': 39.8}

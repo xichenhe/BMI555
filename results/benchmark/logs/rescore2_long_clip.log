@@ -1,0 +1,4 @@
+slake             clip        question-only 55.3  image-only 17.7  multimodal 78.2  nearest neighbour 76.8
+vqa_rad           clip        question-only 36.7  image-only 29.7  multimodal 37.9  nearest neighbour 33.3
+path_vqa          clip        question-only 48.9  image-only 26.9  multimodal 59.7  nearest neighbour 51.8
+vqa_rad_official  clip        question-only 38.1  image-only 27.6  multimodal 38.2  nearest neighbour 33.0

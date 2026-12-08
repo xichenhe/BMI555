@@ -1,0 +1,12 @@
+slake     biomedclip  linear head: question-only 55.6  multimodal 77.7  learning rates {'question_only': 0.01, 'multimodal': 0.003}  117 s
+slake     pubmedclip  linear head: question-only 55.0  multimodal 74.3  learning rates {'question_only': 0.01, 'multimodal': 0.01}  118 s
+slake     clip        linear head: question-only 55.5  multimodal 73.0  learning rates {'question_only': 0.01, 'multimodal': 0.01}  133 s
+slake     siglip2     linear head: question-only 55.4  multimodal 73.9  learning rates {'question_only': 0.01, 'multimodal': 0.03}  133 s
+vqa_rad   biomedclip  linear head: question-only 37.9  multimodal 36.8  learning rates {'question_only': 0.1, 'multimodal': 0.1}  27 s
+vqa_rad   pubmedclip  linear head: question-only 40.6  multimodal 37.9  learning rates {'question_only': 0.1, 'multimodal': 0.1}  32 s
+vqa_rad   clip        linear head: question-only 37.0  multimodal 37.5  learning rates {'question_only': 0.1, 'multimodal': 0.3}  28 s
+vqa_rad   siglip2     linear head: question-only 39.3  multimodal 38.9  learning rates {'question_only': 0.1, 'multimodal': 0.03}  35 s
+path_vqa  biomedclip  linear head: question-only 43.9  multimodal 52.8  learning rates {'question_only': 0.01, 'multimodal': 0.003}  384 s
+path_vqa  pubmedclip  linear head: question-only 47.1  multimodal 55.5  learning rates {'question_only': 0.03, 'multimodal': 0.003}  621 s
+path_vqa  clip        linear head: question-only 47.7  multimodal 56.9  learning rates {'question_only': 0.01, 'multimodal': 0.003}  637 s
+path_vqa  siglip2     linear head: question-only 47.7  multimodal 57.6  learning rates {'question_only': 0.01, 'multimodal': 0.01}  423 s
