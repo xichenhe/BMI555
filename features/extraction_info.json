@@ -1,0 +1,14 @@
+{
+  "model_repo": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+  "model_revision": "9f341de24bfb00180f1b847274256e9b65a3a32e",
+  "weights_sha256": "52cc993c5c5ff962bd0c60931874bc001e7e9b41666a385530f4a036294576be",
+  "device": "NVIDIA GeForce RTX 5080",
+  "torch": "2.11.0+cu128",
+  "open_clip": "4.2.2",
+  "n_qa_pairs": 7033,
+  "n_images": 642,
+  "n_questions": 702,
+  "embedding_dim": 512,
+  "context_length": 256,
+  "zero_shot_modality_accuracy": 1.0
+}

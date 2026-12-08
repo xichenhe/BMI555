@@ -1,0 +1,103 @@
+{
+  "slake__biomedclip": {
+    "n_images": 642,
+    "n_questions": 702,
+    "embedding_dim": 512,
+    "context_length": 256,
+    "questions_at_text_limit": 0,
+    "seconds": 5.5,
+    "zero_shot_modality_accuracy": 1.0,
+    "max_abs_difference_to_step_1": 0.0
+  },
+  "vqa_rad__biomedclip": {
+    "n_images": 314,
+    "n_questions": 1951,
+    "embedding_dim": 512,
+    "context_length": 256,
+    "questions_at_text_limit": 0,
+    "seconds": 6.1
+  },
+  "path_vqa__biomedclip": {
+    "n_images": 4288,
+    "n_questions": 11503,
+    "embedding_dim": 512,
+    "context_length": 256,
+    "questions_at_text_limit": 0,
+    "seconds": 57.8
+  },
+  "slake__pubmedclip": {
+    "n_images": 642,
+    "n_questions": 702,
+    "embedding_dim": 512,
+    "context_length": 77,
+    "questions_at_text_limit": 0,
+    "seconds": 2.8,
+    "zero_shot_modality_accuracy": 0.9595015576323987
+  },
+  "vqa_rad__pubmedclip": {
+    "n_images": 314,
+    "n_questions": 1951,
+    "embedding_dim": 512,
+    "context_length": 77,
+    "questions_at_text_limit": 0,
+    "seconds": 2.3
+  },
+  "path_vqa__pubmedclip": {
+    "n_images": 4288,
+    "n_questions": 11503,
+    "embedding_dim": 512,
+    "context_length": 77,
+    "questions_at_text_limit": 0,
+    "seconds": 32.7
+  },
+  "slake__clip": {
+    "n_images": 642,
+    "n_questions": 702,
+    "embedding_dim": 512,
+    "context_length": 77,
+    "questions_at_text_limit": 0,
+    "seconds": 4.1,
+    "zero_shot_modality_accuracy": 0.8535825545171339
+  },
+  "vqa_rad__clip": {
+    "n_images": 314,
+    "n_questions": 1951,
+    "embedding_dim": 512,
+    "context_length": 77,
+    "questions_at_text_limit": 0,
+    "seconds": 2.6
+  },
+  "path_vqa__clip": {
+    "n_images": 4288,
+    "n_questions": 11503,
+    "embedding_dim": 512,
+    "context_length": 77,
+    "questions_at_text_limit": 0,
+    "seconds": 42.3
+  },
+  "slake__siglip2": {
+    "n_images": 642,
+    "n_questions": 702,
+    "embedding_dim": 768,
+    "context_length": 64,
+    "questions_at_text_limit": 0,
+    "seconds": 4.3,
+    "zero_shot_modality_accuracy": 0.9953271028037384
+  },
+  "vqa_rad__siglip2": {
+    "n_images": 314,
+    "n_questions": 1951,
+    "embedding_dim": 768,
+    "context_length": 64,
+    "questions_at_text_limit": 0,
+    "seconds": 3.6
+  },
+  "path_vqa__siglip2": {
+    "n_images": 4288,
+    "n_questions": 11503,
+    "embedding_dim": 768,
+    "context_length": 64,
+    "questions_at_text_limit": 0,
+    "seconds": 46.4
+  }
+}
