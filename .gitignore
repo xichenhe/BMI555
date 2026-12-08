@@ -8,12 +8,4 @@ __pycache__/
 __MACOSX/
 .DS_Store
 .cache/
-
-# Downloaded encoder weights and extracted features (about 8 GB, files up to 1.4 GB: over GitHub's 100 MB limit;
-# rebuilt by steps 1, 4, 6 and 11)
-models/
-features/
-
-# Trained answer heads (several files are over GitHub's 100 MB limit)
-results/**/models/
-*.pt
+models/hf_home/
