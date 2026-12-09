@@ -1,0 +1,564 @@
+{
+ "title": "Evaluating Visual Grounding and Language Bias in Medical Visual Question Answering (updated slides)",
+ "font": "Calibri",
+ "slides": [
+  {
+   "title": "Main result: accuracy of the heads on four datasets",
+   "elements": [
+    {
+     "type": "image",
+     "path": "C:\\Users\\Season\\Documents\\00-Emory\\2026-Fall\\BMI555\\FinalProject\\results\\presentation\\chart_accuracy_4.png",
+     "x": 0.35,
+     "y": 1.25,
+     "w": 12.63,
+     "h": 3.8052,
+     "alt": "Bar chart of test accuracy for the question-only MLP, linear head, MLP head and attention head, for four encoders on SLAKE, VQA-RAD, PathVQA and VQA-Med 2019; mean over 10 training seeds."
+    },
+    {
+     "type": "text",
+     "x": 0.6,
+     "y": 5.3,
+     "w": 12.13,
+     "h": 1.6,
+     "paras": [
+      {
+       "text": "Gain from the image (MLP head − question-only): SLAKE +22.8 to +27.5, VQA-Med 2019 +20.8 to +25.4, PathVQA +9.5 to +11.5, VQA-RAD −3.5 to +1.2 (every VQA-RAD interval includes 0)",
+       "size": 18,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 8,
+       "bold_chars": 0
+      }
+     ],
+     "name": "Take-away"
+    }
+   ],
+   "notes": "Here is the wider benchmark: four encoders and four datasets. Each bar is the mean over 10 training seeds. Orange is the question-only head and dark blue is the MLP head, so please look at the difference between orange and dark blue. On SLAKE the image adds 23 to 28 points for every encoder. On VQA-Med 2019 it adds 21 to 25 points. On PathVQA it adds between 9.5 and 11.5 points. On VQA-RAD it adds nothing that we can measure: all bars are between 35 and 41 percent, and every interval of the gain includes zero. So the dataset matters much more than the encoder. Between encoders the differences are small. BiomedCLIP is the best on SLAKE and on VQA-Med 2019, by about 2 to 5 points. On PathVQA the general model SigLIP 2 is the best.",
+   "kind": "content",
+   "number": true
+  },
+  {
+   "title": "Yes/no questions: a linear head gets nothing from the image",
+   "elements": [
+    {
+     "type": "image",
+     "path": "C:\\Users\\Season\\Documents\\00-Emory\\2026-Fall\\BMI555\\FinalProject\\presentation\\figures\\crop_answer_type_yesno_4.png",
+     "x": 0.35,
+     "y": 1.25,
+     "w": 12.63,
+     "h": 3.2924,
+     "alt": "Bar chart of test accuracy on yes/no questions for the four heads and four encoders on SLAKE, VQA-RAD, PathVQA and VQA-Med 2019."
+    },
+    {
+     "type": "text",
+     "x": 0.6,
+     "y": 4.75,
+     "w": 12.13,
+     "h": 2.1,
+     "paras": [
+      {
+       "text": "SLAKE, gain from the image on yes/no questions: linear head −2.3 to +2.4 (every interval includes 0); MLP head +15.8 to +18.4",
+       "size": 17,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 6,
+       "bold_chars": 0
+      },
+      {
+       "text": "VQA-Med 2019 (only 64 yes/no questions): question-only 60.3 to 61.1%, linear head 60.0 to 65.0%, MLP head 72.3 to 81.4%",
+       "size": 17,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 6,
+       "bold_chars": 0
+      },
+      {
+       "text": "PathVQA: the question alone reaches 82.5 to 84.9%; the MLP head adds +1.7 to +3.1",
+       "size": 17,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 0,
+       "bold_chars": 0
+      }
+     ],
+     "name": "Take-away"
+    }
+   ],
+   "notes": "Now we split the questions by their answer. These are the questions whose answer is yes or no. On SLAKE the question alone already gives about 69 percent. The interesting bar is the light blue one, the linear head. It sees the image, but on yes/no questions it stays at the level of the question-only head. The reason is that a linear head can only add an image part and a question part. The image can push all yes/no questions about it in the same direction, but it cannot say yes for one question and no for another. The MLP can combine the two inputs, and it gains 16 to 18 points. VQA-Med 2019 has only 64 yes/no questions, but the pattern is the same: the linear head stays near the question-only head, and the MLP gains 12 to 21 points. On PathVQA the question alone already reaches 82 to 85 percent, and the image adds only 2 to 3 points.",
+   "kind": "content",
+   "number": true
+  },
+  {
+   "title": "All other answers: here the image helps most",
+   "elements": [
+    {
+     "type": "image",
+     "path": "C:\\Users\\Season\\Documents\\00-Emory\\2026-Fall\\BMI555\\FinalProject\\presentation\\figures\\crop_answer_type_other_4.png",
+     "x": 0.35,
+     "y": 1.25,
+     "w": 12.63,
+     "h": 3.3221,
+     "alt": "Bar chart of test accuracy on questions with an answer other than yes or no, for the four heads and four encoders on SLAKE, VQA-RAD, PathVQA and VQA-Med 2019."
+    },
+    {
+     "type": "text",
+     "x": 0.6,
+     "y": 4.75,
+     "w": 12.13,
+     "h": 2.1,
+     "paras": [
+      {
+       "text": "SLAKE: question-only 48.4 to 49.3%, MLP head 75.0 to 80.7%, linear head 75.4 to 80.6%",
+       "size": 17,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 6,
+       "bold_chars": 0
+      },
+      {
+       "text": "VQA-Med 2019: question-only 34.4 to 34.9%, MLP head 56.6 to 60.7%, linear head 57.9 to 60.9%",
+       "size": 17,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 6,
+       "bold_chars": 0
+      },
+      {
+       "text": "PathVQA: question-only 13.6 to 13.8%, MLP head 30.9 to 34.2%;  VQA-RAD: 5.8 to 10.4% for every head",
+       "size": 17,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 0,
+       "bold_chars": 0
+      }
+     ],
+     "name": "Take-away"
+    }
+   ],
+   "notes": "These are all other answers, such as the organ, the modality or the position. Here the image helps the most. On SLAKE the accuracy goes from about 49 percent to between 75 and 81, and the linear head is about as good as the MLP. So for these questions the hidden layer is not needed. On VQA-Med 2019 it is the same: from about 35 percent to 57 to 61, with both heads. On PathVQA the question alone gives about 14 percent and the MLP reaches 31 to 34. On VQA-RAD every head stays at about 10 percent or lower for these questions. We come back to VQA-RAD in a moment.",
+   "kind": "content",
+   "number": true
+  },
+  {
+   "title": "Does attention over image patches help? Attention head vs MLP head",
+   "elements": [
+    {
+     "type": "image",
+     "path": "C:\\Users\\Season\\Documents\\00-Emory\\2026-Fall\\BMI555\\FinalProject\\results\\presentation\\chart_attention_vs_mlp_4.png",
+     "x": 0.35,
+     "y": 1.25,
+     "w": 12.63,
+     "h": 3.7242,
+     "alt": "Chart of the difference in test accuracy, attention head minus MLP head, with 95% intervals, for all questions, yes/no questions and other answers, one panel per dataset."
+    },
+    {
+     "type": "text",
+     "x": 0.6,
+     "y": 5.3,
+     "w": 12.13,
+     "h": 1.6,
+     "paras": [
+      {
+       "text": "Attention head − MLP head, all questions: SLAKE −3.1 to −1.2, PathVQA −4.8 to −2.8; on VQA-RAD and VQA-Med 2019 (−1.5 to −0.4) every interval includes 0",
+       "size": 17,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 6,
+       "bold_chars": 0
+      },
+      {
+       "text": "Pooled + attention head (SLAKE): −0.2 to +0.3 against the attention head, −2.8 to −1.0 against the MLP head",
+       "size": 17,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 6,
+       "bold_chars": 0
+      }
+     ],
+     "name": "Take-away"
+    }
+   ],
+   "notes": "The MLP sees only one vector per image. So we asked whether a head that can look at the image patches does better. This chart shows the attention head minus the MLP head, with 95 percent intervals. Left of the dashed line means the MLP is better. On SLAKE the attention head is 1 to 3 points lower; only for CLIP does the interval include zero. On PathVQA it is 3 to 5 points lower for every encoder. On VQA-Med 2019 it is 0.4 to 1.5 points lower, but every interval includes zero, as on VQA-RAD. One possible reason is that the attention head does not get the pooled image vector. So on SLAKE we trained a head that gets both. It gives about the same accuracy as the attention head, still 1.0 to 2.8 points below the MLP. In short, attention over patches did not help here.\n\n[HAND-OVER: suggested point to change presenter.]",
+   "kind": "content",
+   "number": true
+  },
+  {
+   "title": "What kinds of error does the MLP head make? (BiomedCLIP)",
+   "elements": [
+    {
+     "type": "image",
+     "path": "C:\\Users\\Season\\Documents\\00-Emory\\2026-Fall\\BMI555\\FinalProject\\results\\presentation\\chart_errors_biomedclip_4.png",
+     "x": 0.65,
+     "y": 1.2,
+     "w": 12.03,
+     "h": 4.6512,
+     "alt": "Two charts for BiomedCLIP: (a) six kinds of wrong answers of the MLP head as shares of the test questions, one panel per dataset; (b) error rate on SLAKE by question topic for the question-only MLP and the MLP head."
+    },
+    {
+     "type": "text",
+     "x": 0.6,
+     "y": 6.55,
+     "w": 12.13,
+     "h": 0.45,
+     "paras": [
+      {
+       "text": "“Shared” = the question-only head gives the same wrong answer.",
+       "size": 14,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "595959",
+       "align": "left",
+       "after": 0,
+       "bold_chars": 0
+      }
+     ],
+     "name": "Footnote"
+    }
+   ],
+   "notes": "Next we look at the errors. We put every wrong answer of the MLP head into exactly one of six kinds. This is BiomedCLIP; the other encoders are in the backup slides. \"Shared\" means that the question-only head, which never sees the image, gives the same wrong answer. So a shared error is one that the image did not fix. \"Not shared\" means the head saw the image and chose a different wrong answer. The last row is a correct answer that never occurs in training, so no head can give it. On SLAKE the largest group is other answers that are wrong and not shared, 8.5 percent of the test questions. On VQA-RAD the largest group is answers never seen in training, 27.4 percent. On VQA-Med 2019 it is again other answers that are wrong and not shared, 21.0 percent. On the right is SLAKE by question topic. With the image, modality and plane questions are almost solved. Abnormality, position and knowledge questions keep about 25 percent errors.",
+   "kind": "content",
+   "number": true
+  },
+  {
+   "title": "Backup: VQA-Med 2019 in numbers",
+   "elements": [
+    {
+     "type": "table",
+     "x": 0.6,
+     "y": 1.4,
+     "widths": [
+      2.2,
+      1.55,
+      1.45,
+      1.45,
+      1.75,
+      3.7
+     ],
+     "rows": [
+      [
+       "Encoder",
+       "Question-only",
+       "Linear head",
+       "MLP head",
+       "Attention head",
+       "Gain from the image, MLP head (95% interval)"
+      ],
+      [
+       "BiomedCLIP",
+       "38.0",
+       "61.1",
+       "63.4",
+       "61.8",
+       "+25.4 [21.4, 29.4]"
+      ],
+      [
+       "PubMedCLIP",
+       "38.3",
+       "59.2",
+       "60.6",
+       "59.2",
+       "+22.4 [18.6, 26.2]"
+      ],
+      [
+       "CLIP (OpenAI)",
+       "37.8",
+       "58.2",
+       "58.6",
+       "57.5",
+       "+20.8 [17.0, 24.6]"
+      ],
+      [
+       "SigLIP 2",
+       "37.8",
+       "58.6",
+       "60.5",
+       "60.0",
+       "+22.7 [18.9, 26.6]"
+      ]
+     ],
+     "size": 16,
+     "row_h": 0.48,
+     "name": "Table",
+     "align": [
+      "left",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right"
+     ]
+    },
+    {
+     "type": "text",
+     "x": 0.6,
+     "y": 4.15,
+     "w": 12.13,
+     "h": 2.7,
+     "paras": [
+      {
+       "text": "Radiology (ImageCLEF 2019): 12,792 training questions on 3,200 images; 500 test questions in four categories (modality, plane, organ system, abnormality)",
+       "size": 17,
+       "bold": false,
+       "bullet": true,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 7,
+       "bold_chars": 0
+      },
+      {
+       "text": "Yes/no questions (only 64): question-only 60.3 to 61.1%, linear head 60.0 to 65.0%, MLP head 72.3 to 81.4%; other answers (436): linear head 57.9 to 60.9%, MLP head 56.6 to 60.7%",
+       "size": 17,
+       "bold": false,
+       "bullet": true,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 7,
+       "bold_chars": 0
+      },
+      {
+       "text": "Attention head − MLP head: −1.5 to −0.4 points; every interval includes 0",
+       "size": 17,
+       "bold": false,
+       "bullet": true,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 7,
+       "bold_chars": 0
+      },
+      {
+       "text": "The test file accepts several answers for 32 of the 500 test questions; we score one of them, which is slightly stricter than the challenge",
+       "size": 17,
+       "bold": false,
+       "bullet": true,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 7,
+       "bold_chars": 0
+      },
+      {
+       "text": "Test accuracy in percent, mean over 10 seeds, longer schedule.",
+       "size": 14,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "595959",
+       "align": "left",
+       "after": 0,
+       "bold_chars": 0
+      }
+     ],
+     "name": "Text"
+    }
+   ],
+   "notes": "Backup slide, only if asked. The exact numbers for VQA-Med 2019. The question-only head reaches about 38 percent for every encoder, and the MLP head 59 to 63 percent. BiomedCLIP is the best encoder here. The attention head is 0.4 to 1.5 points below the MLP head, and every interval includes zero.",
+   "kind": "content",
+   "number": true
+  },
+  {
+   "title": "Backup: VQA-Med 2019 by question category",
+   "elements": [
+    {
+     "type": "image",
+     "path": "C:\\Users\\Season\\Documents\\00-Emory\\2026-Fall\\BMI555\\FinalProject\\results\\presentation\\chart_vqa_med_by_category.png",
+     "x": 0.35,
+     "y": 1.25,
+     "w": 12.63,
+     "h": 3.8052,
+     "alt": "Bar chart of test accuracy on VQA-Med 2019 for the four heads, by question category (modality, plane, organ, abnormality, all), one panel per encoder; mean over 10 training seeds."
+    },
+    {
+     "type": "text",
+     "x": 0.6,
+     "y": 5.3,
+     "w": 12.13,
+     "h": 1.6,
+     "paras": [
+      {
+       "text": "MLP head: modality 77.8 to 84.3%, plane 77.6 to 81.4%, organ 71.8 to 78.2%, abnormality 6.1 to 9.6%",
+       "size": 17,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 6,
+       "bold_chars": 0
+      },
+      {
+       "text": "Question-only: modality 48.3 to 49.7%, plane 52.5 to 53.5%, organ 44.9 to 45.4%, abnormality 4.9 to 5.0%",
+       "size": 17,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 6,
+       "bold_chars": 0
+      },
+      {
+       "text": "Abnormality answers are mostly free-text diagnoses: 46 of the 125 test answers never occur in training",
+       "size": 17,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "1A1A1A",
+       "align": "left",
+       "after": 0,
+       "bold_chars": 0
+      }
+     ],
+     "name": "Take-away"
+    }
+   ],
+   "notes": "Backup slide, only if asked. VQA-Med 2019 by question category, with 125 test questions in each. With the image, the MLP head reaches 72 to 84 percent on modality, plane and organ questions. On abnormality questions it stays below 10 percent. Their answers are mostly free-text diagnoses: almost 1,500 different answers in training, and 46 of the 125 test answers never occur in training, so no head can give them. This is why the overall accuracy stays near 60 percent.",
+   "kind": "content",
+   "number": true
+  },
+  {
+   "title": "Backup: kinds of error of the MLP head (PubMedCLIP)",
+   "elements": [
+    {
+     "type": "image",
+     "path": "C:\\Users\\Season\\Documents\\00-Emory\\2026-Fall\\BMI555\\FinalProject\\results\\presentation\\chart_errors_pubmedclip_4.png",
+     "x": 0.65,
+     "y": 1.2,
+     "w": 12.03,
+     "h": 4.6512,
+     "alt": "Two charts for PubMedCLIP: kinds of wrong answers of the MLP head, one panel per dataset, and error rate on SLAKE by question topic."
+    },
+    {
+     "type": "text",
+     "x": 0.6,
+     "y": 6.55,
+     "w": 12.13,
+     "h": 0.45,
+     "paras": [
+      {
+       "text": "“Shared” = the question-only head gives the same wrong answer.",
+       "size": 14,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "595959",
+       "align": "left",
+       "after": 0,
+       "bold_chars": 0
+      }
+     ],
+     "name": "Footnote"
+    }
+   ],
+   "notes": "Backup slide, only if asked. The same error chart as before, for PubMedCLIP. The error rates of its MLP head are 20.1 percent on SLAKE, 62.6 on VQA-RAD, 41.7 on PathVQA and 39.4 on VQA-Med 2019. The picture is the same as for BiomedCLIP.",
+   "kind": "content",
+   "number": true
+  },
+  {
+   "title": "Backup: kinds of error of the MLP head (OpenAI CLIP)",
+   "elements": [
+    {
+     "type": "image",
+     "path": "C:\\Users\\Season\\Documents\\00-Emory\\2026-Fall\\BMI555\\FinalProject\\results\\presentation\\chart_errors_clip_4.png",
+     "x": 0.65,
+     "y": 1.2,
+     "w": 12.03,
+     "h": 4.6512,
+     "alt": "Two charts for OpenAI CLIP: kinds of wrong answers of the MLP head, one panel per dataset, and error rate on SLAKE by question topic."
+    },
+    {
+     "type": "text",
+     "x": 0.6,
+     "y": 6.55,
+     "w": 12.13,
+     "h": 0.45,
+     "paras": [
+      {
+       "text": "“Shared” = the question-only head gives the same wrong answer.",
+       "size": 14,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "595959",
+       "align": "left",
+       "after": 0,
+       "bold_chars": 0
+      }
+     ],
+     "name": "Footnote"
+    }
+   ],
+   "notes": "Backup slide, only if asked. The same error chart as before, for OpenAI CLIP. The error rates of its MLP head are 21.8 percent on SLAKE, 62.1 on VQA-RAD, 40.3 on PathVQA and 41.4 on VQA-Med 2019. The picture is the same as for BiomedCLIP.",
+   "kind": "content",
+   "number": true
+  },
+  {
+   "title": "Backup: kinds of error of the MLP head (SigLIP 2)",
+   "elements": [
+    {
+     "type": "image",
+     "path": "C:\\Users\\Season\\Documents\\00-Emory\\2026-Fall\\BMI555\\FinalProject\\results\\presentation\\chart_errors_siglip2_4.png",
+     "x": 0.65,
+     "y": 1.2,
+     "w": 12.03,
+     "h": 4.6512,
+     "alt": "Two charts for SigLIP 2: kinds of wrong answers of the MLP head, one panel per dataset, and error rate on SLAKE by question topic."
+    },
+    {
+     "type": "text",
+     "x": 0.6,
+     "y": 6.55,
+     "w": 12.13,
+     "h": 0.45,
+     "paras": [
+      {
+       "text": "“Shared” = the question-only head gives the same wrong answer.",
+       "size": 14,
+       "bold": false,
+       "bullet": false,
+       "level": 0,
+       "color": "595959",
+       "align": "left",
+       "after": 0,
+       "bold_chars": 0
+      }
+     ],
+     "name": "Footnote"
+    }
+   ],
+   "notes": "Backup slide, only if asked. The same error chart as before, for SigLIP 2. The error rates of its MLP head are 18.7 percent on SLAKE, 61.2 on VQA-RAD, 39.1 on PathVQA and 39.5 on VQA-Med 2019. The picture is the same as for BiomedCLIP.",
+   "kind": "content",
+   "number": true
+  }
+ ]
+}
