@@ -74,8 +74,11 @@ DATASETS = {
     "path_vqa": {"label": "PathVQA", "images": "pathology"},
     # the split that is distributed with VQA-RAD, kept only to show what shared images do to the score
     "vqa_rad_official": {"label": "VQA-RAD (distributed split)", "images": "CT, MRI, X-ray"},
+    # added on 2026-12-08: the ImageCLEF 2019 challenge set (zenodo.org/records/10499039, CC BY 4.0)
+    "vqa_med": {"label": "VQA-Med 2019", "images": "radiology (CT, MRI, X-ray, ultrasound and others)"},
 }
-MAIN_DATASETS = ("slake", "vqa_rad", "path_vqa")
+MAIN_DATASETS = ("slake", "vqa_rad", "path_vqa", "vqa_med")     # every dataset the steps are run on
+FIGURE_DATASETS = ("slake", "vqa_rad", "path_vqa")               # the three in the figures of steps 9 and 14
 
 
 def load_rows(dataset):

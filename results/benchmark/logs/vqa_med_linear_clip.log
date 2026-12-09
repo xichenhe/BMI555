@@ -1,0 +1,1 @@
+vqa_med   clip        linear head: question-only 37.8  multimodal 58.2  learning rates {'question_only': 0.03, 'multimodal': 0.003}  503 s

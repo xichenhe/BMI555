@@ -24,6 +24,10 @@ What this does and does not imply. The image can still move all yes/no answers o
 | PathVQA | PubMedCLIP | 47.1 ± 0.3 | 48.8 ± 0.1 | 55.5 ± 0.2 | 58.3 ± 0.3 | +2.8 [2.1, 3.5] | +1.7 [1.1, 2.2] | +8.4 [7.4, 9.4] | +9.5 [8.4, 10.6] | +1.1 [0.4, 1.8] |
 | PathVQA | CLIP (OpenAI) | 47.7 ± 0.1 | 48.9 ± 0.2 | 56.9 ± 0.1 | 59.7 ± 0.3 | +2.8 [2.2, 3.4] | +1.1 [0.6, 1.7] | +9.2 [8.2, 10.2] | +10.8 [9.7, 11.9] | +1.6 [0.9, 2.4] |
 | PathVQA | SigLIP 2 | 47.7 ± 0.1 | 49.3 ± 0.1 | 57.6 ± 0.1 | 60.9 ± 0.2 | +3.3 [2.7, 3.9] | +1.6 [1.1, 2.2] | +9.9 [8.9, 10.9] | +11.5 [10.5, 12.6] | +1.7 [1.0, 2.4] |
+| VQA-Med 2019 | BiomedCLIP | 38.1 ± 0.2 | 38.0 ± 0.5 | 61.1 ± 0.3 | 63.4 ± 0.6 | +2.3 [0.3, 4.4] | -0.1 [-1.2, 1.1] | +23.0 [19.0, 27.2] | +25.4 [21.4, 29.4] | +2.4 [0.2, 4.7] |
+| VQA-Med 2019 | PubMedCLIP | 37.9 ± 0.3 | 38.3 ± 0.6 | 59.2 ± 0.8 | 60.6 ± 0.6 | +1.4 [-0.6, 3.4] | +0.4 [-0.5, 1.3] | +21.3 [17.6, 25.1] | +22.4 [18.6, 26.2] | +1.1 [-1.1, 3.2] |
+| VQA-Med 2019 | CLIP (OpenAI) | 37.8 ± 0.4 | 37.8 ± 0.5 | 58.2 ± 0.8 | 58.6 ± 0.7 | +0.4 [-1.5, 2.2] | 0.0 [-0.9, 0.9] | +20.4 [16.6, 24.3] | +20.8 [17.0, 24.6] | +0.4 [-1.7, 2.4] |
+| VQA-Med 2019 | SigLIP 2 | 37.8 ± 0.4 | 37.8 ± 0.3 | 58.6 ± 0.7 | 60.5 ± 0.8 | +1.9 [-0.4, 4.3] | 0.0 [-0.9, 0.8] | +20.8 [17.0, 24.7] | +22.7 [18.9, 26.6] | +1.9 [-0.5, 4.4] |
 
 Difference of the two gains = gain from the image with the MLP minus gain from the image with the linear head. It equals what the hidden layer adds to the multimodal head minus what it adds to the question-only head.
 
@@ -43,6 +47,10 @@ Difference of the two gains = gain from the image with the MLP minus gain from t
 | PathVQA | PubMedCLIP | 3362 / 839 | 80.7 ± 0.3 | 83.9 ± 0.2 | 81.0 ± 0.2 | 85.6 ± 0.3 | +4.6 [3.6, 5.6] | +3.2 [2.1, 4.3] | +0.3 [-0.5, 1.1] | +1.7 [0.8, 2.5] | +1.4 [0.3, 2.4] |
 | PathVQA | CLIP (OpenAI) | 3362 / 839 | 81.6 ± 0.1 | 84.0 ± 0.3 | 82.2 ± 0.2 | 87.1 ± 0.3 | +4.9 [3.9, 5.9] | +2.3 [1.3, 3.4] | +0.6 [-0.2, 1.4] | +3.1 [2.3, 4.0] | +2.5 [1.4, 3.7] |
 | PathVQA | SigLIP 2 | 3362 / 839 | 81.6 ± 0.3 | 84.9 ± 0.2 | 82.1 ± 0.2 | 87.5 ± 0.2 | +5.4 [4.5, 6.3] | +3.3 [2.3, 4.3] | +0.5 [-0.2, 1.2] | +2.6 [1.8, 3.5] | +2.1 [1.1, 3.1] |
+| VQA-Med 2019 | BiomedCLIP | 64 / 64 | 60.2 ± 0.8 | 60.5 ± 2.0 | 62.3 ± 1.7 | 81.4 ± 2.0 | +19.1 [7.8, 30.8] | +0.3 [-7.5, 7.5] | +2.2 [-6.1, 10.5] | +20.9 [9.7, 32.3] | +18.8 [6.9, 31.6] |
+| VQA-Med 2019 | PubMedCLIP | 64 / 64 | 60.5 ± 1.5 | 61.1 ± 1.7 | 65.0 ± 2.8 | 79.5 ± 2.0 | +14.5 [4.2, 25.2] | +0.6 [-2.2, 3.7] | +4.5 [-3.8, 13.3] | +18.4 [8.6, 29.1] | +13.9 [3.6, 24.7] |
+| VQA-Med 2019 | CLIP (OpenAI) | 64 / 64 | 60.5 ± 1.5 | 60.3 ± 2.0 | 60.6 ± 1.2 | 72.3 ± 2.8 | +11.7 [2.7, 21.1] | -0.2 [-4.5, 3.7] | +0.2 [-7.3, 7.3] | +12.0 [1.6, 22.5] | +11.9 [2.2, 22.3] |
+| VQA-Med 2019 | SigLIP 2 | 64 / 64 | 60.2 ± 1.5 | 60.8 ± 1.9 | 60.0 ± 2.4 | 79.5 ± 2.5 | +19.5 [9.4, 30.0] | +0.6 [-3.3, 4.4] | -0.2 [-7.2, 6.7] | +18.8 [8.4, 29.5] | +18.9 [8.0, 30.5] |
 
 ## 2b. Questions with any other answer
 
@@ -60,6 +68,10 @@ Difference of the two gains = gain from the image with the MLP minus gain from t
 | PathVQA | PubMedCLIP | 3357 / 849 | 13.5 ± 0.5 | 13.6 ± 0.1 | 29.9 ± 0.3 | 30.9 ± 0.4 | +1.0 [0.1, 1.9] | +0.2 [-0.2, 0.6] | +16.4 [14.5, 18.3] | +17.3 [15.3, 19.3] | +0.8 [-0.1, 1.9] |
 | PathVQA | CLIP (OpenAI) | 3357 / 849 | 13.7 ± 0.1 | 13.7 ± 0.1 | 31.4 ± 0.2 | 32.2 ± 0.3 | +0.7 [-0.1, 1.5] | 0.0 [-0.4, 0.3] | +17.7 [15.8, 19.6] | +18.5 [16.5, 20.5] | +0.8 [-0.1, 1.6] |
 | PathVQA | SigLIP 2 | 3357 / 849 | 13.8 ± 0.2 | 13.7 ± 0.2 | 33.0 ± 0.2 | 34.2 ± 0.4 | +1.2 [0.4, 2.1] | 0.0 [-0.4, 0.3] | +19.2 [17.4, 21.1] | +20.5 [18.5, 22.5] | +1.2 [0.3, 2.2] |
+| VQA-Med 2019 | BiomedCLIP | 436 / 436 | 34.8 ± 0.2 | 34.7 ± 0.5 | 60.9 ± 0.2 | 60.7 ± 0.4 | -0.1 [-1.7, 1.4] | -0.1 [-0.9, 0.7] | +26.1 [21.7, 30.6] | +26.0 [21.9, 30.3] | 0.0 [-1.8, 1.7] |
+| VQA-Med 2019 | PubMedCLIP | 436 / 436 | 34.6 ± 0.3 | 34.9 ± 0.5 | 58.4 ± 0.8 | 57.9 ± 0.7 | -0.5 [-2.1, 1.1] | +0.3 [-0.6, 1.4] | +23.8 [19.7, 28.0] | +23.0 [18.9, 27.3] | -0.8 [-2.7, 1.0] |
+| VQA-Med 2019 | CLIP (OpenAI) | 436 / 436 | 34.5 ± 0.6 | 34.5 ± 0.4 | 57.9 ± 0.8 | 56.6 ± 0.7 | -1.3 [-2.9, 0.3] | 0.0 [-0.8, 0.9] | +23.4 [19.1, 27.8] | +22.0 [17.9, 26.2] | -1.3 [-3.1, 0.5] |
+| VQA-Med 2019 | SigLIP 2 | 436 / 436 | 34.5 ± 0.4 | 34.4 ± 0.4 | 58.4 ± 0.7 | 57.7 ± 0.8 | -0.7 [-2.8, 1.4] | -0.1 [-1.0, 0.7] | +23.9 [19.7, 28.1] | +23.3 [19.1, 27.5] | -0.6 [-2.8, 1.7] |
 
 The two groups are defined by the reference answer of the test question. The intervals resample test images (second number of the third column), not questions.
 
@@ -83,6 +95,10 @@ All test questions:
 | PathVQA | PubMedCLIP | 40.8 | 47.6 | 55.5 ± 0.2 | 58.3 ± 0.3 | +7.8 [6.6, 9.0] | +10.6 [9.5, 11.8] | 57.8 ± 0.2 |
 | PathVQA | CLIP (OpenAI) | 40.8 | 51.8 | 56.9 ± 0.1 | 59.7 ± 0.3 | +5.1 [3.9, 6.3] | +7.9 [6.8, 9.0] | 59.2 ± 0.2 |
 | PathVQA | SigLIP 2 | 40.8 | 53.4 | 57.6 ± 0.1 | 60.9 ± 0.2 | +4.1 [3.0, 5.3] | +7.4 [6.4, 8.5] | 60.4 ± 0.5 |
+| VQA-Med 2019 | BiomedCLIP | 37.8 | 56.6 | 61.1 ± 0.3 | 63.4 ± 0.6 | +4.5 [1.0, 8.0] | +6.8 [3.8, 9.8] | 62.9 ± 0.6 |
+| VQA-Med 2019 | PubMedCLIP | 37.8 | 55.2 | 59.2 ± 0.8 | 60.6 ± 0.6 | +4.0 [0.9, 7.2] | +5.4 [2.8, 8.2] | 60.4 ± 0.8 |
+| VQA-Med 2019 | CLIP (OpenAI) | 37.8 | 50.6 | 58.2 ± 0.8 | 58.6 ± 0.7 | +7.6 [4.1, 11.2] | +8.0 [4.8, 11.3] | 58.7 ± 0.8 |
+| VQA-Med 2019 | SigLIP 2 | 37.8 | 52.6 | 58.6 ± 0.7 | 60.5 ± 0.8 | +6.0 [2.5, 9.4] | +7.9 [4.6, 11.3] | 60.2 ± 1.0 |
 
 Questions whose answer is yes or no:
 
@@ -100,6 +116,10 @@ Questions whose answer is yes or no:
 | PathVQA | PubMedCLIP | 68.1 | 66.6 | 81.0 ± 0.2 | 85.6 ± 0.3 | +14.4 [12.7, 16.1] | +19.0 [17.6, 20.5] | 85.3 ± 0.2 |
 | PathVQA | CLIP (OpenAI) | 68.1 | 72.5 | 82.2 ± 0.2 | 87.1 ± 0.3 | +9.8 [8.1, 11.4] | +14.6 [13.2, 16.0] | 86.8 ± 0.4 |
 | PathVQA | SigLIP 2 | 68.1 | 75.1 | 82.1 ± 0.2 | 87.5 ± 0.2 | +6.9 [5.3, 8.5] | +12.3 [10.9, 13.7] | 87.0 ± 0.4 |
+| VQA-Med 2019 | BiomedCLIP | 59.4 | 71.9 | 62.3 ± 1.7 | 81.4 ± 2.0 | -9.5 [-21.9, 3.1] | +9.5 [0.6, 18.9] | 81.1 ± 2.1 |
+| VQA-Med 2019 | PubMedCLIP | 59.4 | 70.3 | 65.0 ± 2.8 | 79.5 ± 2.0 | -5.3 [-18.4, 7.7] | +9.2 [0.6, 18.3] | 79.2 ± 2.0 |
+| VQA-Med 2019 | CLIP (OpenAI) | 59.4 | 65.6 | 60.6 ± 1.2 | 72.3 ± 2.8 | -5.0 [-17.5, 6.9] | +6.7 [-4.2, 17.2] | 73.0 ± 2.8 |
+| VQA-Med 2019 | SigLIP 2 | 59.4 | 70.3 | 60.0 ± 2.4 | 79.5 ± 2.5 | -10.3 [-24.1, 3.1] | +9.2 [-1.1, 20.0] | 77.2 ± 3.1 |
 
 Where the nearest-neighbour rule is as good as the MLP, the comparison with the linear head shows what a head that only adds an image part to a question part cannot do. It does not show that the hidden layer does more than copy the answer of the most similar training example.
 
@@ -121,6 +141,10 @@ Runs at the limit = runs (of 10) whose best epoch is among the last 40 allowed. 
 | PathVQA | PubMedCLIP | 0.03 / 0.003 | 49 / 191 | 0 / 0 | 0.001: 46.0, 0.003: 46.2, 0.01: 46.4, 0.03: 46.5, 0.1: 45.8 | 0.001: 55.0, 0.003: 55.4, 0.01: 55.3, 0.03: 55.0 |
 | PathVQA | CLIP (OpenAI) | 0.01 / 0.003 | 73 / 197 | 0 / 0 | 0.001: 46.2, 0.003: 46.4, 0.01: 46.7, 0.03: 46.6 | 0.001: 56.9, 0.003: 57.2, 0.01: 57.2, 0.03: 56.6 |
 | PathVQA | SigLIP 2 | 0.01 / 0.01 | 46 / 70 | 0 / 0 | 0.001: 47.0, 0.003: 47.2, 0.01: 47.3, 0.03: 47.2 | 0.001: 58.2, 0.003: 58.2, 0.01: 58.3, 0.03: 57.7 |
+| VQA-Med 2019 | BiomedCLIP | 0.003 / 0.001 | 41 / 110 | 0 / 0 | 0.001: 35.5, 0.003: 35.6, 0.01: 35.6, 0.03: 35.4 | 0.001: 63.3, 0.003: 63.2, 0.01: 63.0, 0.03: 62.2 |
+| VQA-Med 2019 | PubMedCLIP | 0.01 / 0.01 | 25 / 63 | 0 / 0 | 0.001: 35.6, 0.003: 35.6, 0.01: 35.7, 0.03: 35.4 | 0.001: 59.4, 0.003: 59.9, 0.01: 60.0, 0.03: 59.7 |
+| VQA-Med 2019 | CLIP (OpenAI) | 0.03 / 0.003 | 29 / 130 | 0 / 0 | 0.001: 35.4, 0.003: 35.6, 0.01: 35.6, 0.03: 35.7, 0.1: 35.1 | 0.001: 57.8, 0.003: 58.5, 0.01: 58.5, 0.03: 58.3 |
+| VQA-Med 2019 | SigLIP 2 | 0.01 / 0.01 | 24 / 60 | 0 / 0 | 0.001: 35.6, 0.003: 35.7, 0.01: 35.7, 0.03: 35.5 | 0.001: 59.3, 0.003: 59.9, 0.01: 60.0, 0.03: 59.7 |
 
 How the rule for the learning rate came about. A first run tried only the four values 0.001, 0.003, 0.01, 0.03 (log: logs\linear_head.log). Every VQA-RAD head then chose the largest of them, so 0.1 and 0.3 were added and all cells were trained again. The test accuracies of the first run had been seen when the rule was extended.
 
@@ -129,7 +153,7 @@ Heads whose learning rate changed, test accuracy first run -> final: VQA-RAD / B
 ## 5. Limits
 
 - The two kinds of head are not tuned in the same way: the MLP has its size chosen (8 settings, learning rate 0.001), the linear head has its learning rate chosen (4 values, up to 6 where the largest wins). Each is chosen on the validation split with the same three tuning seeds. The MLP sizes were chosen with the standard schedule and reused for the longer one; the learning rate of the linear head was chosen with the longer schedule.
-- The MLP differs from the linear head in more than one hidden layer: it uses dropout (0.2 or 0.5), and 7 of 12 question-only and 3 of 12 multimodal heads have two hidden layers.
+- The MLP differs from the linear head in more than one hidden layer: it uses dropout (0.2 or 0.5), and 7 of 16 question-only and 4 of 16 multimodal heads have two hidden layers.
 - The intervals cover test images and training seeds, not the choice of learning rate or network size. On VQA-RAD the choice of learning rate alone moved the test accuracy of a linear head by up to 1.6 points (section 4), as much as the differences between the heads there.
 - Many intervals are shown and none is adjusted for their number. One interval that just excludes 0, or just includes it, is weak evidence.
 - For 1 linear head the largest learning rate tried (0.3) is the one chosen (VQA-RAD / CLIP (OpenAI) / multimodal), so a still larger value was not ruled out.

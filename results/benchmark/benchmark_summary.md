@@ -1,4 +1,4 @@
-# Wider benchmark: 4 frozen encoders x 3 Med-VQA datasets
+# Wider benchmark: 4 frozen encoders x 4 Med-VQA datasets
 
 Every number is test accuracy in percent, mean ± SD over 10 training seeds of the answer head. 95% intervals resample test images and training seeds, so they describe the average of the 10 heads, not one single head. The encoders are never trained. An answer counts as right only if it is exactly the reference answer (after lower-casing); answers outside the training vocabulary always count as wrong. SLAKE: English questions only.
 
@@ -10,6 +10,7 @@ Every number is test accuracy in percent, mean ± SD over 10 training seeds of t
 | VQA-RAD | 1351 / 448 / 445 | 188 / 63 / 63 | 0 | 0 | 350 | 72.6 | 100.0 / 72.6 | 17.8 | 56.6 | 0 |
 | PathVQA | 19654 / 6253 / 6719 | 2599 / 831 / 858 | 0 | 14 | 3225 | 85.5 | 91.8 / 78.6 | 67.2 | 50.0 | 608 |
 | VQA-RAD (distributed split) | 1524 / 269 / 451 | 311 / 191 / 203 | 201 | 201 | 399 | 73.2 | 100.0 / 73.2 | 15.5 | 55.7 | 0 |
+| VQA-Med 2019 | 12792 / 2000 / 500 | 3200 / 500 / 500 | 0 | 10 | 1551 | 90.8 | 100.0 / 90.8 | 99.6 | 12.8 | 0 |
 
 Near copy: the 32 x 32 grey thumbnail of the test image correlates above 0.98 with a training image (the counts move a little with how the thumbnail is made). Best possible accuracy: what a model reaches that gives one answer per image and question; it is below 100 where a dataset holds several reference answers for the same image and question.
 
@@ -19,14 +20,16 @@ VQA-RAD: the split distributed with the dataset shares almost every test image w
 
 PathVQA is used as distributed. It repeats rows: 1659 / 530 / 608 rows (train / val / test) are exact repeats of another row, and 670 / 233 / 236 image-question combinations have more than one reference answer. Only 6 validation rows were removed, because their image is also in training.
 
+VQA-Med 2019 (added on 2026-12-08) is used as distributed. Its questions come from templates and have four categories (modality, plane, organ system, abnormality), 125 test questions each. The test file accepts several answers for 32 test questions (alternatives, or a part that may be left out). The benchmark scores one answer per question, so one accepted answer is the label: the first that also occurs as a training answer, otherwise the first. This is slightly stricter than the scoring of the challenge.
+
 ## 2. Encoders
 
-| Encoder | Trained on | Architecture and image preparation | Embedding size | Text limit (tokens) | Zero-shot CT / MRI / X-ray on SLAKE | Questions at the text limit (SLAKE / VQA-RAD / PathVQA) |
+| Encoder | Trained on | Architecture and image preparation | Embedding size | Text limit (tokens) | Zero-shot CT / MRI / X-ray on SLAKE | Questions at the text limit (SLAKE / VQA-RAD / PathVQA / VQA-Med 2019) |
 |---|---|---|---|---|---|---|
-| BiomedCLIP | biomedical figure-caption pairs (PMC-15M) | ViT-B/16 image tower, PubMedBERT text tower; centre crop | 512 | 256 | 100.0 | 0 of 702 / 0 of 1951 / 0 of 11503 |
-| PubMedCLIP | OpenAI CLIP fine-tuned on radiology figure-caption pairs (ROCO) | ViT-B/32 image tower (larger patches), CLIP text tower; centre crop | 512 | 77 | 96.0 | 0 of 702 / 0 of 1951 / 0 of 11503 |
-| CLIP (OpenAI) | general web image-text pairs | ViT-B/16 image tower, CLIP text tower; centre crop | 512 | 77 | 85.4 | 0 of 702 / 0 of 1951 / 0 of 11503 |
-| SigLIP 2 | general web image-text pairs (WebLI) | ViT-B/16 image tower, SigLIP text tower; whole image resized, no crop | 768 | 64 | 99.5 | 0 of 702 / 0 of 1951 / 0 of 11503 |
+| BiomedCLIP | biomedical figure-caption pairs (PMC-15M) | ViT-B/16 image tower, PubMedBERT text tower; centre crop | 512 | 256 | 100.0 | 0 of 702 / 0 of 1951 / 0 of 11503 / 0 of 252 |
+| PubMedCLIP | OpenAI CLIP fine-tuned on radiology figure-caption pairs (ROCO) | ViT-B/32 image tower (larger patches), CLIP text tower; centre crop | 512 | 77 | 96.0 | 0 of 702 / 0 of 1951 / 0 of 11503 / 0 of 252 |
+| CLIP (OpenAI) | general web image-text pairs | ViT-B/16 image tower, CLIP text tower; centre crop | 512 | 77 | 85.4 | 0 of 702 / 0 of 1951 / 0 of 11503 / 0 of 252 |
+| SigLIP 2 | general web image-text pairs (WebLI) | ViT-B/16 image tower, SigLIP text tower; whole image resized, no crop | 768 | 64 | 99.5 | 0 of 702 / 0 of 1951 / 0 of 11503 / 0 of 252 |
 
 The four encoders differ in more than what they were trained on (patch size, text tower, embedding size, image preparation), so a difference between two of them is not the effect of biomedical training alone.
 
@@ -78,18 +81,29 @@ With four times longer training (section 10) the gain from the image changes by 
 
 This split is a comparison for this accuracy table only. It is left out of the pair test and of the grouping by training answers below.
 
+## 3e. Accuracy on VQA-Med 2019
+
+Without training: majority answer 12.8, per-question lookup 37.8 [33.6, 42.0]. Nearest neighbour = copy the answer of the most similar training example (image similarity + question similarity), also without training.
+
+| Encoder | Image-only | Question-only | Multimodal | 95% CI multimodal | Gain from the image (multimodal - question-only) | Yes/no answers: question-only -> multimodal | Other answers: question-only -> multimodal | Nearest neighbour | Multimodal - nearest neighbour |
+|---|---|---|---|---|---|---|---|---|---|
+| BiomedCLIP | 23.7 ± 1.4 | 38.0 ± 0.5 | 62.9 ± 0.6 | [58.8, 66.9] | +24.9 [20.9, 28.8] | 60.5 -> 81.1 | 34.7 -> 60.2 | 56.6 | +6.3 [3.3, 9.3] |
+| PubMedCLIP | 22.9 ± 1.1 | 38.3 ± 0.5 | 60.4 ± 0.8 | [56.3, 64.5] | +22.1 [18.3, 26.0] | 61.3 -> 79.2 | 35.0 -> 57.7 | 55.2 | +5.2 [2.5, 8.0] |
+| CLIP (OpenAI) | 19.8 ± 0.8 | 37.7 ± 0.3 | 58.7 ± 0.8 | [54.7, 62.9] | +21.1 [17.3, 24.9] | 59.5 -> 73.0 | 34.5 -> 56.7 | 50.6 | +8.1 [4.9, 11.5] |
+| SigLIP 2 | 22.3 ± 0.8 | 38.0 ± 0.3 | 60.2 ± 1.0 | [56.1, 64.3] | +22.2 [18.5, 26.0] | 60.9 -> 77.2 | 34.6 -> 57.7 | 52.6 | +7.6 [4.3, 11.0] |
+
 ## 4. Differences between encoders (multimodal accuracy)
 
 Percentage points with a 95% interval; the same resampled test images are used for both encoders.
 
-| Comparison | SLAKE | VQA-RAD | PathVQA |
-|---|---|---|---|
-| BiomedCLIP - PubMedCLIP | +3.2 [1.4, 5.1] | +1.2 [-2.7, 5.0] | +1.0 [0.1, 1.9] |
-| BiomedCLIP - CLIP (OpenAI) | +5.4 [3.3, 7.7] | +1.3 [-2.1, 4.9] | -0.4 [-1.3, 0.4] |
-| BiomedCLIP - SigLIP 2 | +2.4 [0.6, 4.1] | -0.8 [-4.9, 3.3] | -1.6 [-2.5, -0.7] |
-| PubMedCLIP - CLIP (OpenAI) | +2.2 [0.2, 4.2] | +0.2 [-3.3, 3.7] | -1.4 [-2.2, -0.6] |
-| PubMedCLIP - SigLIP 2 | -0.8 [-2.3, 0.6] | -2.0 [-5.8, 2.0] | -2.6 [-3.4, -1.7] |
-| CLIP (OpenAI) - SigLIP 2 | -3.0 [-4.8, -1.3] | -2.1 [-6.4, 2.0] | -1.2 [-1.9, -0.4] |
+| Comparison | SLAKE | VQA-RAD | PathVQA | VQA-Med 2019 |
+|---|---|---|---|---|
+| BiomedCLIP - PubMedCLIP | +3.2 [1.4, 5.1] | +1.2 [-2.7, 5.0] | +1.0 [0.1, 1.9] | +2.4 [0.0, 4.8] |
+| BiomedCLIP - CLIP (OpenAI) | +5.4 [3.3, 7.7] | +1.3 [-2.1, 4.9] | -0.4 [-1.3, 0.4] | +4.1 [1.7, 6.6] |
+| BiomedCLIP - SigLIP 2 | +2.4 [0.6, 4.1] | -0.8 [-4.9, 3.3] | -1.6 [-2.5, -0.7] | +2.7 [0.3, 5.0] |
+| PubMedCLIP - CLIP (OpenAI) | +2.2 [0.2, 4.2] | +0.2 [-3.3, 3.7] | -1.4 [-2.2, -0.6] | +1.7 [-0.6, 3.9] |
+| PubMedCLIP - SigLIP 2 | -0.8 [-2.3, 0.6] | -2.0 [-5.8, 2.0] | -2.6 [-3.4, -1.7] | +0.2 [-2.1, 2.6] |
+| CLIP (OpenAI) - SigLIP 2 | -3.0 [-4.8, -1.3] | -2.1 [-6.4, 2.0] | -1.2 [-1.9, -0.4] | -1.4 [-3.9, 0.9] |
 
 ## 5. Pair test
 
@@ -102,6 +116,7 @@ What the pairs are made of. Reference-answer rule = the score of always giving t
 | SLAKE | 714 | 3695 | 99 | 96 | "which part of the body does this image belong to?" (21.4 / 6.9) | 100.0 | 100.0 |
 | VQA-RAD | 29 | 29 | 11 | 23 | "where is the lesion located?" (51.7 / 20.7) | 100.0 | 100.0 |
 | PathVQA | 3097 | 1185452 | 124 | 686 | "what is present?" (82.7 / 46.0) | 69.7 | 82.5 |
+| VQA-Med 2019 | 423 | 1390 | 81 | 423 | "what is the primary abnormality in this image?" (19.9 / 5.7) | 100.0 | 100.0 |
 
 Scores of the multimodal head. If independent = the square of the accuracy on these items: the pair accuracy to expect if being right on one image said nothing about being right on the other.
 
@@ -119,6 +134,10 @@ Scores of the multimodal head. If independent = the square of the accuracy on th
 | PathVQA | PubMedCLIP | 46.3 ± 0.4 | 19.0 ± 0.9 | [16.3, 22.1] | 21.4 | 19.5 ± 0.8 | 0.2 ± 0.6 | 0.0 ± 0.0 |
 | PathVQA | CLIP (OpenAI) | 48.0 ± 0.4 | 21.1 ± 0.7 | [18.4, 24.1] | 23.0 | 18.1 ± 0.7 | 0.4 ± 0.4 | 0.0 ± 0.0 |
 | PathVQA | SigLIP 2 | 49.8 ± 0.7 | 22.2 ± 1.0 | [19.6, 24.9] | 24.8 | 18.3 ± 0.7 | 1.3 ± 1.0 | 0.0 ± 0.0 |
+| VQA-Med 2019 | BiomedCLIP | 59.1 ± 0.7 | 43.1 ± 1.1 | [33.8, 52.4] | 34.9 | 10.8 ± 1.1 | 7.2 ± 1.1 | 0.0 ± 0.0 |
+| VQA-Med 2019 | PubMedCLIP | 56.8 ± 1.0 | 41.1 ± 1.4 | [31.8, 50.4] | 32.2 | 12.1 ± 0.9 | 7.4 ± 0.7 | 0.0 ± 0.0 |
+| VQA-Med 2019 | CLIP (OpenAI) | 55.1 ± 0.8 | 38.9 ± 1.3 | [29.4, 48.2] | 30.3 | 13.5 ± 0.8 | 5.0 ± 1.2 | 0.0 ± 0.0 |
+| VQA-Med 2019 | SigLIP 2 | 56.5 ± 0.9 | 40.0 ± 1.7 | [30.7, 49.3] | 31.9 | 12.3 ± 1.4 | 7.4 ± 1.0 | 0.0 ± 0.0 |
 
 ## 6. Contrastive loss on SLAKE, for every encoder (weight 0.1)
 
@@ -147,6 +166,10 @@ Test questions are grouped by how the same question was answered in training. On
 | PathVQA | PubMedCLIP | 91.7 -> 86.5 (1158) | 83.0 -> 88.5 (966) | 10.4 -> 35.8 (2394) | 52.8 -> 53.1 (2201) |
 | PathVQA | CLIP (OpenAI) | 91.3 -> 87.6 (1158) | 82.8 -> 89.6 (966) | 10.4 -> 37.4 (2394) | 53.1 -> 54.7 (2201) |
 | PathVQA | SigLIP 2 | 90.4 -> 87.0 (1158) | 82.9 -> 90.0 (966) | 10.5 -> 39.8 (2394) | 54.5 -> 55.7 (2201) |
+| VQA-Med 2019 | BiomedCLIP | 85.7 -> 85.7 (14) | 62.6 -> 87.0 (151) | 25.0 -> 50.9 (333) | 0.0 -> 70.0 (2) |
+| VQA-Med 2019 | PubMedCLIP | 85.7 -> 84.3 (14) | 63.4 -> 85.0 (151) | 25.2 -> 48.3 (333) | 0.0 -> 50.0 (2) |
+| VQA-Med 2019 | CLIP (OpenAI) | 84.3 -> 80.7 (14) | 62.1 -> 82.5 (151) | 24.9 -> 47.1 (333) | 5.0 -> 50.0 (2) |
+| VQA-Med 2019 | SigLIP 2 | 85.7 -> 85.0 (14) | 62.3 -> 84.1 (151) | 25.1 -> 48.3 (333) | 15.0 -> 50.0 (2) |
 
 The same questions grouped by whether the per-question lookup is right on the test item. This grouping looks at the test answer, and the question-only head behaves much like the lookup, so most of the contrast in the question-only numbers is built in. It is listed for reference only.
 
@@ -164,6 +187,10 @@ The same questions grouped by whether the per-question lookup is right on the te
 | PathVQA | PubMedCLIP | 98.4 -> 91.9 (2114) | 1.3 -> 32.1 (2404) |
 | PathVQA | CLIP (OpenAI) | 97.8 -> 92.3 (2114) | 1.6 -> 34.2 (2404) |
 | PathVQA | SigLIP 2 | 97.4 -> 92.6 (2114) | 1.6 -> 36.3 (2404) |
+| VQA-Med 2019 | BiomedCLIP | 94.7 -> 94.3 (189) | 3.6 -> 43.6 (309) |
+| VQA-Med 2019 | PubMedCLIP | 96.0 -> 93.4 (189) | 3.3 -> 40.3 (309) |
+| VQA-Med 2019 | CLIP (OpenAI) | 94.8 -> 92.3 (189) | 3.0 -> 38.3 (309) |
+| VQA-Med 2019 | SigLIP 2 | 96.7 -> 94.3 (189) | 2.2 -> 39.4 (309) |
 
 ## 8. SLAKE question types, for every encoder
 
@@ -221,6 +248,10 @@ The standard schedule (the one of step 2) stops after 100 epochs, or after 15 ep
 | VQA-RAD (distributed split) | PubMedCLIP | 38.0 -> 37.8 | 37.4 -> 38.5 | -0.5 [-3.8, 2.7] | +0.7 [-3.1, 4.5] | 68 -> 117 | 0 |
 | VQA-RAD (distributed split) | CLIP (OpenAI) | 36.3 -> 38.1 | 38.2 -> 38.2 | +1.8 [-1.7, 5.5] | +0.1 [-3.5, 3.7] | 85 -> 110 | 0 |
 | VQA-RAD (distributed split) | SigLIP 2 | 36.1 -> 42.7 | 39.3 -> 38.9 | +3.2 [-1.4, 8.1] | -3.8 [-7.7, 0.0] | 64 -> 84 | 0 |
+| VQA-Med 2019 | BiomedCLIP | 38.0 -> 38.0 | 62.9 -> 63.4 | +24.9 [20.9, 28.8] | +25.4 [21.4, 29.4] | 42 -> 66 | 0 |
+| VQA-Med 2019 | PubMedCLIP | 38.3 -> 38.3 | 60.4 -> 60.6 | +22.1 [18.3, 26.0] | +22.4 [18.6, 26.2] | 42 -> 64 | 0 |
+| VQA-Med 2019 | CLIP (OpenAI) | 37.7 -> 37.8 | 58.7 -> 58.6 | +21.1 [17.3, 24.9] | +20.8 [17.0, 24.6] | 75 -> 94 | 0 |
+| VQA-Med 2019 | SigLIP 2 | 38.0 -> 37.8 | 60.2 -> 60.5 | +22.2 [18.5, 26.0] | +22.7 [18.9, 26.6] | 40 -> 69 | 0 |
 
 Contrastive head minus multimodal head on SLAKE, standard -> longer: BiomedCLIP 0.0 [-0.8, 0.8] -> +0.1 [-0.6, 0.7]; PubMedCLIP +0.1 [-0.7, 0.8] -> +0.1 [-0.6, 0.8]; CLIP (OpenAI) +0.6 [-0.5, 1.8] -> +0.5 [-0.4, 1.4]; SigLIP 2 -0.1 [-0.9, 0.7] -> +0.3 [-0.3, 1.0].
 

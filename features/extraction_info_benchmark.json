@@ -99,5 +99,37 @@
     "context_length": 64,
     "questions_at_text_limit": 0,
     "seconds": 46.4
+  },
+  "vqa_med__biomedclip": {
+    "n_images": 4200,
+    "n_questions": 252,
+    "embedding_dim": 512,
+    "context_length": 256,
+    "questions_at_text_limit": 0,
+    "seconds": 23.7
+  },
+  "vqa_med__pubmedclip": {
+    "n_images": 4200,
+    "n_questions": 252,
+    "embedding_dim": 512,
+    "context_length": 77,
+    "questions_at_text_limit": 0,
+    "seconds": 18.5
+  },
+  "vqa_med__clip": {
+    "n_images": 4200,
+    "n_questions": 252,
+    "embedding_dim": 512,
+    "context_length": 77,
+    "questions_at_text_limit": 0,
+    "seconds": 23.4
+  },
+  "vqa_med__siglip2": {
+    "n_images": 4200,
+    "n_questions": 252,
+    "embedding_dim": 768,
+    "context_length": 64,
+    "questions_at_text_limit": 0,
+    "seconds": 22.4
   }
 }

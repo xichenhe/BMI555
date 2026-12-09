@@ -510,7 +510,7 @@ def summarize():
         return f"{text} ({g[0]['n']})" if with_n else text
 
     first = {d: next((cell(d, e) for e in ENCODERS if cell(d, e)), None) for d in DATASETS}
-    L = ["# Wider benchmark: 4 frozen encoders x 3 Med-VQA datasets", "",
+    L = [f"# Wider benchmark: 4 frozen encoders x {len(MAIN_DATASETS)} Med-VQA datasets", "",
          "Every number is test accuracy in percent, mean ± SD over 10 training seeds of the answer head. "
          "95% intervals resample test images and training seeds, so they describe the average of the 10 heads, "
          "not one single head. The encoders are never trained. An answer counts as right only if it is exactly "
@@ -562,11 +562,21 @@ def summarize():
                   "one reference answer. Only "
                   f"{prepared['path_vqa']['validation_questions_removed_because_image_is_in_train']} validation rows "
                   "were removed, because their image is also in training."]
+    if first.get("vqa_med"):
+        p = prepared["vqa_med"]
+        notes += ["", "VQA-Med 2019 (added on 2026-12-08) is used as distributed. Its questions come from templates "
+                  "and have four categories (modality, plane, organ system, abnormality), "
+                  f"{p['questions_by_category']['test']['Modality']} test questions each. The test file accepts "
+                  f"several answers for {p['test_questions_with_several_accepted_answers']} test questions "
+                  "(alternatives, or a part that may be left out). The benchmark scores one answer per question, so "
+                  "one accepted answer is the label: the first that also occurs as a training answer, otherwise "
+                  "the first. This is slightly stricter than the scoring of the challenge."]
     L += notes
 
     L += ["", "## 2. Encoders", "",
           "| Encoder | Trained on | Architecture and image preparation | Embedding size | Text limit (tokens) | "
-          "Zero-shot CT / MRI / X-ray on SLAKE | Questions at the text limit (SLAKE / VQA-RAD / PathVQA) |",
+          "Zero-shot CT / MRI / X-ray on SLAKE | Questions at the text limit ("
+          + " / ".join(DATASETS[d]["label"] for d in MAIN_DATASETS) + ") |",
           "|---|---|---|---|---|---|---|"]
     for e, enc in ENCODERS.items():
         ex = [extraction.get(f"{d}__{e}") for d in MAIN_DATASETS]
@@ -583,7 +593,7 @@ def summarize():
         if first[d] is None:
             continue
         base = first[d]["arms"]
-        L += ["", f"## 3{'abcd'[list(DATASETS).index(d)]}. Accuracy on {DATASETS[d]['label']}", "",
+        L += ["", f"## 3{'abcde'[list(DATASETS).index(d)]}. Accuracy on {DATASETS[d]['label']}", "",
               f"Without training: majority answer {100 * base['majority_answer']['test_acc']['mean']:.1f}, "
               f"per-question lookup {100 * base['question_prior_lookup']['test_acc']['mean']:.1f} "
               f"{ci(base['question_prior_lookup']['test_acc_ci95'])}. Nearest neighbour = copy the answer of the "

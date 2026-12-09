@@ -14,12 +14,25 @@ Two things are checked here because they decide whether a test score means anyth
 
 Neither dataset labels its questions as open or closed, so "closed" means here: the answer is yes or no.
 
+VQA-Med 2019 (added on 2026-12-08) is read from the three zip files of zenodo.org/records/10499039, put by
+hand into datasets\\vqa-med-2019 (training 138 MB, validation 22 MB, test 21 MB; CC BY 4.0). Its distributed
+training / validation / test split is kept. Every question has one of four categories (Modality, Plane,
+Organ, Abnormality), stored as "content_type" like the question topics of SLAKE. The test file accepts
+several answers for some questions ("#" separates alternatives, a part in round brackets is optional).
+The benchmark scores one answer per question, so one accepted answer is chosen as the label (the first
+one that also occurs as a training answer, otherwise the first one) and all accepted answers are kept in
+"answer_alternatives".
+
 Run from the FinalProject folder (after step 4):
-    .venv\\Scripts\\python.exe code\\05_prepare_datasets.py
+    .venv\\Scripts\\python.exe code\\05_prepare_datasets.py              all datasets
+    .venv\\Scripts\\python.exe code\\05_prepare_datasets.py vqa_med      only the named ones
 """
 import hashlib
+import io
 import json
+import re
 import sys
+import zipfile
 from collections import Counter
 from pathlib import Path
 
@@ -136,7 +149,98 @@ def prepare_vqa_rad():
           "questions_per_image_mean": float(np.mean(list(Counter(r["img_name"] for r in pooled).values())))})
 
 
+VQA_MED_FOLDER = "vqa-med-2019"
+VQA_MED_CATEGORIES = {"C1_Modality": "Modality", "C2_Plane": "Plane", "C3_Organ": "Organ",
+                      "C4_Abnormality": "Abnormality"}
+
+
+def accepted_answers(reference):
+    """Every answer the VQA-Med test file accepts for one question, as written first.
+
+    "#" separates alternative answers. Round brackets mark a part that may be left out; the training
+    answers contain literal brackets too, e.g. "arteriovenous malformation (avm)", so the text as written
+    is kept as well."""
+    out = []
+    for alternative in reference.split("#"):
+        for candidate in (alternative, alternative.replace("(", " ").replace(")", " "),
+                          re.sub(r"\([^)]*\)", " ", alternative)):
+            candidate = normalize_text(candidate)
+            if candidate and candidate not in out:
+                out.append(candidate)
+    return out
+
+
+def prepare_vqa_med():
+    source = DATA_DIR / VQA_MED_FOLDER
+    image_dir = PREPARED_DIR / "vqa_med_images"
+    image_dir.mkdir(parents=True, exist_ok=True)
+
+    def store(data):
+        """Write an image once, named by a hash of its bytes like the other datasets."""
+        assert data[:2] == b"\xff\xd8", "every VQA-Med image is a JPEG"
+        name = hashlib.sha1(data).hexdigest()[:16] + ".jpg"
+        if not (image_dir / name).exists():
+            (image_dir / name).write_bytes(data)
+        return name
+
+    def row(split, rows, name, question, answer, category):
+        answer = normalize_text(answer)
+        return {"qid": f"{split}-{len(rows)}", "img_name": name, "question": normalize_text(question),
+                "answer": answer, "answer_type": "CLOSED" if answer in ("yes", "no") else "OPEN",
+                "content_type": category}
+
+    rows = {}
+    for split, zip_name, tag, image_folder in (
+            ("train", "ImageClef-2019-VQA-Med-Training.zip", "train", "Train_images"),
+            ("validate", "ImageClef-2019-VQA-Med-Validation.zip", "val", "Val_images")):
+        root = zip_name[:-len(".zip")]
+        rows[split], names = [], {}
+        with zipfile.ZipFile(source / zip_name) as zf:
+            for file, category in VQA_MED_CATEGORIES.items():
+                text = zf.read(f"{root}/QAPairsByCategory/{file}_{tag}.txt").decode("utf-8")
+                for line in text.splitlines():
+                    if not line.strip():
+                        continue
+                    image_id, question, answer = line.split("|")
+                    if image_id not in names:
+                        names[image_id] = store(zf.read(f"{root}/{image_folder}/{image_id}.jpg"))
+                    rows[split].append(row(split, rows[split], names[image_id], question, answer, category))
+
+    train_answers = {r["answer"] for r in rows["train"]}
+    rows["test"], several = [], 0
+    with zipfile.ZipFile(source / "VQAMed2019Test.zip") as zf:
+        images = zipfile.ZipFile(io.BytesIO(zf.read("VQAMed2019Test/VQAMed2019_Test_Images.zip")))
+        text = zf.read("VQAMed2019Test/VQAMed2019_Test_Questions_w_Ref_Answers.txt").decode("utf-8")
+        for line in text.splitlines():
+            if not line.strip():
+                continue
+            image_id, category, question, reference = line.split("|")
+            accepted = accepted_answers(reference)
+            label = next((a for a in accepted if a in train_answers), accepted[0])
+            name = store(images.read(f"VQAMed2019_Test_Images/{image_id}.jpg"))
+            rows["test"].append({**row("test", rows["test"], name, question, label, category.capitalize()),
+                                 "answer_alternatives": accepted})
+            several += len(accepted) > 1
+    assert {r["content_type"] for s in rows.values() for r in s} == set(VQA_MED_CATEGORIES.values())
+
+    by_category = {s: dict(Counter(r["content_type"] for r in split_rows)) for s, split_rows in rows.items()}
+    test = rows["test"]
+    save("vqa_med", rows, {
+        "split": "distributed train / validation / test (zenodo.org/records/10499039)",
+        "questions_by_category": by_category,
+        "test_questions_with_several_accepted_answers": several,
+        "test_answers_in_train_vocabulary_by_category": {
+            c: float(np.mean([r["answer"] in train_answers for r in test if r["content_type"] == c]))
+            for c in VQA_MED_CATEGORIES.values()},
+        "test_closed_share_by_category": {
+            c: float(np.mean([r["answer_type"] == "CLOSED" for r in test if r["content_type"] == c]))
+            for c in VQA_MED_CATEGORIES.values()}})
+
+
 if __name__ == "__main__":
     PREPARED_DIR.mkdir(parents=True, exist_ok=True)
-    prepare_vqa_rad()
-    prepare_path_vqa()
+    steps = {"vqa_rad": prepare_vqa_rad, "path_vqa": prepare_path_vqa, "vqa_med": prepare_vqa_med}
+    unknown = [name for name in sys.argv[1:] if name not in steps]
+    assert not unknown, f"unknown dataset: {unknown}; choose from {list(steps)}"
+    for name in (sys.argv[1:] or steps):
+        steps[name]()

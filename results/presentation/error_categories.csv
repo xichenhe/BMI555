@@ -1,0 +1,165 @@
+encoder,panel,dataset,category,head,n_questions,mean_percent,sd_percent
+biomedclip,a,slake,all errors,mlp,1061,16.91,0.39
+biomedclip,a,slake,"Yes/no: opposite answer, shared with the question-only head",mlp,1061,2.71,0.23
+biomedclip,a,slake,"Yes/no: opposite answer, not shared",mlp,1061,1.33,0.20
+biomedclip,a,slake,"Other: wrong answer, shared with the question-only head",mlp,1061,4.09,0.50
+biomedclip,a,slake,"Other: wrong answer, not shared",mlp,1061,8.52,0.50
+biomedclip,a,slake,"Wrong kind of answer (yes/no for another question, or the reverse)",mlp,1061,0.07,0.08
+biomedclip,a,slake,Right answer never seen in training,mlp,1061,0.19,0.00
+biomedclip,a,vqa_rad,all errors,mlp,445,61.96,0.74
+biomedclip,a,vqa_rad,"Yes/no: opposite answer, shared with the question-only head",mlp,445,13.73,1.13
+biomedclip,a,vqa_rad,"Yes/no: opposite answer, not shared",mlp,445,8.47,1.56
+biomedclip,a,vqa_rad,"Other: wrong answer, shared with the question-only head",mlp,445,0.79,0.59
+biomedclip,a,vqa_rad,"Other: wrong answer, not shared",mlp,445,6.61,0.65
+biomedclip,a,vqa_rad,"Wrong kind of answer (yes/no for another question, or the reverse)",mlp,445,4.94,1.23
+biomedclip,a,vqa_rad,Right answer never seen in training,mlp,445,27.42,0.00
+biomedclip,a,path_vqa,all errors,mlp,6719,40.84,0.29
+biomedclip,a,path_vqa,"Yes/no: opposite answer, shared with the question-only head",mlp,6719,4.85,0.21
+biomedclip,a,path_vqa,"Yes/no: opposite answer, not shared",mlp,6719,2.94,0.14
+biomedclip,a,path_vqa,"Other: wrong answer, shared with the question-only head",mlp,6719,1.96,0.26
+biomedclip,a,path_vqa,"Other: wrong answer, not shared",mlp,6719,15.13,0.37
+biomedclip,a,path_vqa,"Wrong kind of answer (yes/no for another question, or the reverse)",mlp,6719,1.43,0.11
+biomedclip,a,path_vqa,Right answer never seen in training,mlp,6719,14.53,0.00
+biomedclip,b,slake,Organ,mlp,253,12.25,0.65
+biomedclip,b,slake,Organ,question_only,253,39.84,0.58
+biomedclip,b,slake,Position,mlp,186,25.16,1.10
+biomedclip,b,slake,Position,question_only,186,58.76,2.47
+biomedclip,b,slake,Abnormality,mlp,150,26.13,0.98
+biomedclip,b,slake,Abnormality,question_only,150,41.60,0.47
+biomedclip,b,slake,Knowledge graph,mlp,148,25.20,1.80
+biomedclip,b,slake,Knowledge graph,question_only,148,43.45,1.89
+biomedclip,b,slake,Modality,mlp,108,0.46,0.49
+biomedclip,b,slake,Modality,question_only,108,52.96,3.51
+biomedclip,b,slake,Size,mlp,65,12.62,1.75
+biomedclip,b,slake,Size,question_only,65,45.38,0.81
+biomedclip,b,slake,Plane,mlp,58,0.69,0.89
+biomedclip,b,slake,Plane,question_only,58,29.83,1.64
+biomedclip,b,slake,Quantity,mlp,52,20.38,3.17
+biomedclip,b,slake,Quantity,question_only,52,45.19,1.87
+biomedclip,b,slake,Colour,mlp,34,8.82,1.39
+biomedclip,b,slake,Colour,question_only,34,10.29,3.18
+biomedclip,b,slake,Shape,mlp,7,34.29,13.80
+biomedclip,b,slake,Shape,question_only,7,50.00,15.43
+pubmedclip,a,slake,all errors,mlp,1061,20.06,0.33
+pubmedclip,a,slake,"Yes/no: opposite answer, shared with the question-only head",mlp,1061,3.96,0.28
+pubmedclip,a,slake,"Yes/no: opposite answer, not shared",mlp,1061,1.07,0.17
+pubmedclip,a,slake,"Other: wrong answer, shared with the question-only head",mlp,1061,5.96,0.46
+pubmedclip,a,slake,"Other: wrong answer, not shared",mlp,1061,8.83,0.44
+pubmedclip,a,slake,"Wrong kind of answer (yes/no for another question, or the reverse)",mlp,1061,0.05,0.05
+pubmedclip,a,slake,Right answer never seen in training,mlp,1061,0.19,0.00
+pubmedclip,a,vqa_rad,all errors,mlp,445,62.56,0.64
+pubmedclip,a,vqa_rad,"Yes/no: opposite answer, shared with the question-only head",mlp,445,11.53,1.27
+pubmedclip,a,vqa_rad,"Yes/no: opposite answer, not shared",mlp,445,9.98,1.06
+pubmedclip,a,vqa_rad,"Other: wrong answer, shared with the question-only head",mlp,445,1.60,0.49
+pubmedclip,a,vqa_rad,"Other: wrong answer, not shared",mlp,445,6.00,0.52
+pubmedclip,a,vqa_rad,"Wrong kind of answer (yes/no for another question, or the reverse)",mlp,445,6.04,0.33
+pubmedclip,a,vqa_rad,Right answer never seen in training,mlp,445,27.42,0.00
+pubmedclip,a,path_vqa,all errors,mlp,6719,41.74,0.29
+pubmedclip,a,path_vqa,"Yes/no: opposite answer, shared with the question-only head",mlp,6719,4.96,0.09
+pubmedclip,a,path_vqa,"Yes/no: opposite answer, not shared",mlp,6719,2.19,0.11
+pubmedclip,a,path_vqa,"Other: wrong answer, shared with the question-only head",mlp,6719,2.00,0.26
+pubmedclip,a,path_vqa,"Other: wrong answer, not shared",mlp,6719,15.86,0.42
+pubmedclip,a,path_vqa,"Wrong kind of answer (yes/no for another question, or the reverse)",mlp,6719,2.20,0.11
+pubmedclip,a,path_vqa,Right answer never seen in training,mlp,6719,14.53,0.00
+pubmedclip,b,slake,Organ,mlp,253,11.34,0.97
+pubmedclip,b,slake,Organ,question_only,253,40.16,1.17
+pubmedclip,b,slake,Position,mlp,186,33.33,0.95
+pubmedclip,b,slake,Position,question_only,186,57.96,2.26
+pubmedclip,b,slake,Abnormality,mlp,150,35.27,2.32
+pubmedclip,b,slake,Abnormality,question_only,150,42.60,0.58
+pubmedclip,b,slake,Knowledge graph,mlp,148,25.88,1.63
+pubmedclip,b,slake,Knowledge graph,question_only,148,44.26,0.86
+pubmedclip,b,slake,Modality,mlp,108,2.13,0.98
+pubmedclip,b,slake,Modality,question_only,108,53.89,1.68
+pubmedclip,b,slake,Size,mlp,65,15.23,2.56
+pubmedclip,b,slake,Size,question_only,65,44.15,2.30
+pubmedclip,b,slake,Plane,mlp,58,0.00,0.00
+pubmedclip,b,slake,Plane,question_only,58,29.31,2.44
+pubmedclip,b,slake,Quantity,mlp,52,23.46,2.69
+pubmedclip,b,slake,Quantity,question_only,52,46.73,2.04
+pubmedclip,b,slake,Colour,mlp,34,12.06,3.52
+pubmedclip,b,slake,Colour,question_only,34,12.94,2.48
+pubmedclip,b,slake,Shape,mlp,7,34.29,12.05
+pubmedclip,b,slake,Shape,question_only,7,48.57,13.80
+clip,a,slake,all errors,mlp,1061,21.82,0.51
+clip,a,slake,"Yes/no: opposite answer, shared with the question-only head",mlp,1061,3.32,0.29
+clip,a,slake,"Yes/no: opposite answer, not shared",mlp,1061,1.84,0.29
+clip,a,slake,"Other: wrong answer, shared with the question-only head",mlp,1061,6.59,0.52
+clip,a,slake,"Other: wrong answer, not shared",mlp,1061,9.60,0.68
+clip,a,slake,"Wrong kind of answer (yes/no for another question, or the reverse)",mlp,1061,0.28,0.18
+clip,a,slake,Right answer never seen in training,mlp,1061,0.19,0.00
+clip,a,vqa_rad,all errors,mlp,445,62.13,0.30
+clip,a,vqa_rad,"Yes/no: opposite answer, shared with the question-only head",mlp,445,14.36,0.67
+clip,a,vqa_rad,"Yes/no: opposite answer, not shared",mlp,445,7.80,0.74
+clip,a,vqa_rad,"Other: wrong answer, shared with the question-only head",mlp,445,1.37,0.37
+clip,a,vqa_rad,"Other: wrong answer, not shared",mlp,445,5.35,0.36
+clip,a,vqa_rad,"Wrong kind of answer (yes/no for another question, or the reverse)",mlp,445,5.84,0.52
+clip,a,vqa_rad,Right answer never seen in training,mlp,445,27.42,0.00
+clip,a,path_vqa,all errors,mlp,6719,40.34,0.26
+clip,a,path_vqa,"Yes/no: opposite answer, shared with the question-only head",mlp,6719,4.32,0.11
+clip,a,path_vqa,"Yes/no: opposite answer, not shared",mlp,6719,2.08,0.10
+clip,a,path_vqa,"Other: wrong answer, shared with the question-only head",mlp,6719,1.86,0.19
+clip,a,path_vqa,"Other: wrong answer, not shared",mlp,6719,15.71,0.16
+clip,a,path_vqa,"Wrong kind of answer (yes/no for another question, or the reverse)",mlp,6719,1.84,0.07
+clip,a,path_vqa,Right answer never seen in training,mlp,6719,14.53,0.00
+clip,b,slake,Organ,mlp,253,14.23,1.75
+clip,b,slake,Organ,question_only,253,40.12,1.23
+clip,b,slake,Position,mlp,186,35.38,1.29
+clip,b,slake,Position,question_only,186,58.71,2.13
+clip,b,slake,Abnormality,mlp,150,38.40,1.26
+clip,b,slake,Abnormality,question_only,150,42.87,0.95
+clip,b,slake,Knowledge graph,mlp,148,24.80,1.15
+clip,b,slake,Knowledge graph,question_only,148,44.12,1.96
+clip,b,slake,Modality,mlp,108,4.63,0.87
+clip,b,slake,Modality,question_only,108,52.41,2.10
+clip,b,slake,Size,mlp,65,18.92,1.78
+clip,b,slake,Size,question_only,65,44.15,1.78
+clip,b,slake,Plane,mlp,58,1.38,1.36
+clip,b,slake,Plane,question_only,58,29.83,1.64
+clip,b,slake,Quantity,mlp,52,24.62,1.99
+clip,b,slake,Quantity,question_only,52,46.92,1.34
+clip,b,slake,Colour,mlp,34,6.18,0.93
+clip,b,slake,Colour,question_only,34,8.53,2.58
+clip,b,slake,Shape,mlp,7,34.29,9.99
+clip,b,slake,Shape,question_only,7,51.43,16.77
+siglip2,a,slake,all errors,mlp,1061,18.68,0.37
+siglip2,a,slake,"Yes/no: opposite answer, shared with the question-only head",mlp,1061,3.48,0.37
+siglip2,a,slake,"Yes/no: opposite answer, not shared",mlp,1061,1.17,0.22
+siglip2,a,slake,"Other: wrong answer, shared with the question-only head",mlp,1061,4.92,0.37
+siglip2,a,slake,"Other: wrong answer, not shared",mlp,1061,8.70,0.46
+siglip2,a,slake,"Wrong kind of answer (yes/no for another question, or the reverse)",mlp,1061,0.23,0.08
+siglip2,a,slake,Right answer never seen in training,mlp,1061,0.19,0.00
+siglip2,a,vqa_rad,all errors,mlp,445,61.17,0.64
+siglip2,a,vqa_rad,"Yes/no: opposite answer, shared with the question-only head",mlp,445,14.02,0.91
+siglip2,a,vqa_rad,"Yes/no: opposite answer, not shared",mlp,445,6.58,0.99
+siglip2,a,vqa_rad,"Other: wrong answer, shared with the question-only head",mlp,445,2.54,0.34
+siglip2,a,vqa_rad,"Other: wrong answer, not shared",mlp,445,4.79,0.37
+siglip2,a,vqa_rad,"Wrong kind of answer (yes/no for another question, or the reverse)",mlp,445,5.82,0.44
+siglip2,a,vqa_rad,Right answer never seen in training,mlp,445,27.42,0.00
+siglip2,a,path_vqa,all errors,mlp,6719,39.14,0.20
+siglip2,a,path_vqa,"Yes/no: opposite answer, shared with the question-only head",mlp,6719,3.89,0.13
+siglip2,a,path_vqa,"Yes/no: opposite answer, not shared",mlp,6719,2.38,0.15
+siglip2,a,path_vqa,"Other: wrong answer, shared with the question-only head",mlp,6719,1.72,0.15
+siglip2,a,path_vqa,"Other: wrong answer, not shared",mlp,6719,15.37,0.28
+siglip2,a,path_vqa,"Wrong kind of answer (yes/no for another question, or the reverse)",mlp,6719,1.25,0.10
+siglip2,a,path_vqa,Right answer never seen in training,mlp,6719,14.53,0.00
+siglip2,b,slake,Organ,mlp,253,12.96,1.11
+siglip2,b,slake,Organ,question_only,253,40.12,0.60
+siglip2,b,slake,Position,mlp,186,29.03,1.68
+siglip2,b,slake,Position,question_only,186,57.37,2.36
+siglip2,b,slake,Abnormality,mlp,150,31.33,1.63
+siglip2,b,slake,Abnormality,question_only,150,41.93,0.49
+siglip2,b,slake,Knowledge graph,mlp,148,24.66,1.02
+siglip2,b,slake,Knowledge graph,question_only,148,41.76,1.38
+siglip2,b,slake,Modality,mlp,108,1.39,0.49
+siglip2,b,slake,Modality,question_only,108,52.69,2.84
+siglip2,b,slake,Size,mlp,65,11.69,1.49
+siglip2,b,slake,Size,question_only,65,45.23,1.65
+siglip2,b,slake,Plane,mlp,58,1.03,0.89
+siglip2,b,slake,Plane,question_only,58,29.66,3.33
+siglip2,b,slake,Quantity,mlp,52,27.50,1.82
+siglip2,b,slake,Quantity,question_only,52,46.35,1.09
+siglip2,b,slake,Colour,mlp,34,7.06,1.52
+siglip2,b,slake,Colour,question_only,34,7.35,3.47
+siglip2,b,slake,Shape,mlp,7,21.43,7.53
+siglip2,b,slake,Shape,question_only,7,45.71,13.13

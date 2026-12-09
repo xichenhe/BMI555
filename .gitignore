@@ -9,3 +9,7 @@ __MACOSX/
 .DS_Store
 .cache/
 models/hf_home/
+
+# Office lock files, and slide renders of an older build of the deck
+~$*
+presentation/render/

@@ -1,0 +1,1 @@
+vqa_med   biomedclip  linear head: question-only 38.1  multimodal 61.1  learning rates {'question_only': 0.003, 'multimodal': 0.001}  388 s

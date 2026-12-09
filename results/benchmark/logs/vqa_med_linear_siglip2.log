@@ -1,0 +1,1 @@
+vqa_med   siglip2     linear head: question-only 37.8  multimodal 58.6  learning rates {'question_only': 0.01, 'multimodal': 0.01}  393 s

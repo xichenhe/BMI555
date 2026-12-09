@@ -1,0 +1,1 @@
+vqa_med   pubmedclip  attention head: multimodal 59.2  network {'hidden': 1024, 'depth': 1, 'dropout': 0.5}  mean best epoch 27  2340 s

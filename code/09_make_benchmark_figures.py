@@ -30,7 +30,11 @@ import numpy as np
 from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bench_common import BENCH_DIR, DATASETS, ENCODERS, MAIN_DATASETS, SLAKE_DIR, load_rows
+from bench_common import BENCH_DIR, ENCODERS, SLAKE_DIR, load_rows
+from bench_common import DATASETS as ALL_DATASETS, FIGURE_DATASETS as MAIN_DATASETS
+
+# These figures were drawn for three datasets; VQA-Med 2019 was added later and is left out here.
+DATASETS = {k: v for k, v in ALL_DATASETS.items() if k != "vqa_med"}
 
 FIG_DIR = BENCH_DIR / "figures"
 

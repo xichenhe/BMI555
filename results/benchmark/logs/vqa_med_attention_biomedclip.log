@@ -1,0 +1,1 @@
+vqa_med   biomedclip  attention head: multimodal 61.8  network {'hidden': 1024, 'depth': 1, 'dropout': 0.5}  mean best epoch 24  3121 s

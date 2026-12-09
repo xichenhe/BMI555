@@ -1,0 +1,1 @@
+vqa_med   siglip2     attention head: multimodal 60.0  network {'hidden': 1024, 'depth': 1, 'dropout': 0.5}  mean best epoch 43  2936 s
